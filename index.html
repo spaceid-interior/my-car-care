@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="주행거리만 넣으면 소모품 교체 시기와 자동차보험·정기검사·자동차세 만기 D-day를 계산해 주는 무료 웹 도구입니다. 세차 기록과 출장세차 체크리스트, 정비 내역, 보험 만기 D-30 비교·할인 특약 체크리스트, 사고 대처 6단계와 보험사 사고접수 전화번호까지 한 페이지에 담았습니다.">
+<meta name="keywords" content="내 차 관리, 자동차 관리, 엔진오일 교체 주기, 소모품 교체 시기, 자동차세 납부일, 자동차 정기검사, 자동차보험 만기, 보험다모아, 자동차보험 비교, 할인 특약, 출장세차, 세차 기록, 정비 기록, 사고 대처, 보험사 사고접수">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="spaceid-interior">
+<meta name="theme-color" content="#14181F">
+<link rel="canonical" href="https://spaceid-interior.github.io/my-car-care/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="내 차 소모품·자동차세·보험 관리기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 차 소모품·자동차세·보험 관리기 — 세차·정비·보험 갱신 체크">
+<meta property="og:description" content="교체 시기·만기일·유지비를 한눈에 정리하고, 세차 기록·출장세차 체크리스트·정비 내역·보험 만기 D-30 비교와 사고 대처 요령까지. 무료, 설치 없이 브라우저에서.">
+<meta property="og:url" content="https://spaceid-interior.github.io/my-car-care/">
+<meta property="og:image" content="https://spaceid-interior.github.io/my-car-care/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 차 소모품·자동차세·보험 관리기 — 무료 웹 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 차 소모품·자동차세·보험 관리기 — 세차·정비·보험 갱신 체크">
+<meta name="twitter:description" content="소모품 교체·만기 D-day·세차·정비·보험 비교·사고 대처까지 한 페이지에. 무료 웹 도구.">
+<meta name="twitter:image" content="https://spaceid-interior.github.io/my-car-care/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "내 차 소모품·자동차세·보험 관리기", "url": "https://spaceid-interior.github.io/my-car-care/", "inLanguage": "ko", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "description": "주행거리만 넣으면 소모품 교체 시기와 자동차보험·정기검사·자동차세 만기 D-day를 계산해 주는 무료 웹 도구입니다. 세차 기록과 출장세차 체크리스트, 정비 내역, 보험 만기 D-30 비교·할인 특약 체크리스트, 사고 대처 6단계와 보험사 사고접수 전화번호까지 한 페이지에 담았습니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<title>내 차 소모품·자동차세·보험 관리기 | 세차·정비·보험 갱신 체크</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+:root {
+  color-scheme: light;
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #5F646C;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --green: #0E6B3E; --green-bg: #E3F2E9;
+  --amber: #754600; --amber-bg: #FAEFD8;
+  --red: #A61B12; --red-bg: #FBE8E5;
+  --danger-bg: #B42318; --danger-fg: #FFFFFF;
+  --c0: #2563EB; --c1: #B45309; --c2: #0F766E; --c3: #6D28D9; --c4: #BE185D; --c5: #6B7078;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .07);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #5CD08B; --green-bg: rgb(92 208 139 / .16);
+    --amber: #F0B34A; --amber-bg: rgb(240 179 74 / .16);
+    --red: #FF7B72; --red-bg: rgb(255 123 114 / .16);
+    --danger-bg: #FF7B72; --danger-fg: #111214;
+    --c0: #7AB0FF; --c1: #F0B34A; --c2: #5CD0C4; --c3: #B79CFF; --c4: #FF8AB3; --c5: #B6BAC4;
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+button, input { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; }
+
+.glyph { width: 18px; height: 18px; flex: none; vertical-align: -0.2em; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+
+/* ── header ───────────────────────────── */
+.top { padding: 20px 2px 0; }
+.top h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.top p { margin: 5px 0 0; font-size: 13px; color: var(--quiet); }
+
+/* ── tabs ─────────────────────────────── */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px 0 10px;
+  background: var(--ground);
+}
+@media (min-width: 620px) {
+  .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.tab .glyph { width: 17px; height: 17px; }
+.tab.on { background: var(--key); color: var(--on-key); }
+.tab:active { transform: scale(.97); }
+.tab-emoji { font-size: 15px; line-height: 1; }
+@media (max-width: 430px) {
+  .tab { font-size: 12px; gap: 3px; padding: 0 1px; }
+  .tab .glyph { display: none; }
+  .tab-emoji { display: none; }
+}
+@media (max-width: 349px) {
+  .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; min-width: 0; padding: 0 12px; }
+}
+
+/* ── panels ───────────────────────────── */
+.panel { min-width: 0; }
+.panel[hidden] { display: none; }
+.panel > * + * { margin-top: 10px; }
+
+/* ── hero (odometer, backdrop e4) ─────── */
+.hero {
+  margin-top: 2px;
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #14181F 0%, #1E2938 55%, #2B3A4E 100%);
+}
+.hero-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(255 255 255 / .78);
+}
+.odo-field {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 340px;
+  margin-top: 6px;
+  padding: 6px 12px 8px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / .12);
+}
+.odo-field:focus-within { box-shadow: 0 0 0 2px #FFFFFF; }
+#odo {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #FFFFFF;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+#odo::placeholder { color: rgb(255 255 255 / .45); }
+.odo-unit { font-size: 18px; font-weight: 700; color: rgb(255 255 255 / .78); }
+.odo-edit { width: 18px; height: 18px; color: rgb(255 255 255 / .7); align-self: center; }
+.hero-sub {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgb(255 255 255 / .82);
+}
+
+/* ── consumable parts ─────────────────── */
+.parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 680px) {
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+.part {
+  min-width: 0;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 0 16px;
+}
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 64px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.prow:active { transform: scale(.985); }
+.p-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.p-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.p-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+.p-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.p-right { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.chev { width: 18px; height: 18px; color: var(--faint); transition: transform .15s ease-out; }
+.part.open .chev { transform: rotate(180deg); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px 3px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.badge.ok { color: var(--green); background: var(--green-bg); }
+.badge.soon { color: var(--amber); background: var(--amber-bg); }
+.badge.need { color: var(--red); background: var(--red-bg); }
+.badge.wait, .badge.none { color: var(--quiet); background: var(--fill); }
+
+@keyframes stamp {
+  0% { transform: scale(1.3); opacity: .25; }
+  60% { transform: scale(.95); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.part.just .badge { animation: stamp .4s ease-out; }
+
+.pbody { padding: 0 0 14px; }
+
+.done-btn { width: 100%; justify-content: flex-start; padding: 8px 14px; }
+.done-btn .done-s {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .72;
+  white-space: nowrap;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.btn:active { transform: scale(.97); }
+.btn-key { background: var(--key); color: var(--on-key); }
+.btn-fill { flex: 1; padding: 0 12px; background: var(--fill); color: var(--text); font-size: 14px; }
+
+.man {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.fl { font-size: 12px; font-weight: 600; color: var(--quiet); }
+.fi {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+.fi:focus-within { box-shadow: 0 0 0 2px var(--key); }
+.fi input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.fi input::placeholder { color: var(--faint); font-weight: 500; }
+.fu { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+
+.man-acts { display: flex; gap: 8px; margin-top: 10px; }
+@media (max-width: 370px) {
+  .man { grid-template-columns: minmax(0, 1fr); }
+  .frow { grid-template-columns: minmax(0, 1fr); }
+}
+.pnote { margin: 10px 2px 0; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+
+.delbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.delbar[hidden] { display: none; }
+.delbar span { flex: 1; min-width: 0; }
+.mini {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.mini:active { transform: scale(.97); }
+.mini.danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+.tips { margin: 4px 4px 0; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+
+/* ── cards (due / cost) ───────────────── */
+.card {
+  min-width: 0;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+}
+.card h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+
+.dh { display: flex; align-items: center; gap: 8px; }
+.dh h2 { flex: 1; min-width: 0; }
+
+/* ── due dates ────────────────────────── */
+.dday {
+  margin-top: 6px;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.dday.none { font-size: 26px; color: var(--quiet); }
+.dday.soon { color: var(--amber); }
+.dday.need { color: var(--red); }
+.dsub { margin: 4px 0 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+
+.dfield { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+.dfield input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dfield input:focus { outline: 0; box-shadow: 0 0 0 2px var(--key); }
+
+.chk-wrap { margin-top: 12px; }
+.lock { margin: 0; font-size: 13px; color: var(--quiet); }
+.tiny { margin: 8px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.4; }
+
+.chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  transition: transform .12s ease-out;
+}
+.chk:active { transform: scale(.985); }
+.box {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--quiet);
+  border-radius: 8px;
+  transition: background .15s ease-out, border-color .15s ease-out;
+}
+.box .glyph { width: 16px; height: 16px; color: var(--on-key); opacity: 0; }
+.chk[aria-checked="true"] .box,
+.taxrow[aria-checked="true"] .box { background: var(--key); border-color: var(--key); }
+.chk[aria-checked="true"] .box .glyph,
+.taxrow[aria-checked="true"] .box .glyph { opacity: 1; }
+.chk[aria-checked="true"] .ct { color: var(--quiet); }
+.ct { min-width: 0; }
+
+/* ── tax rows ─────────────────────────── */
+.cap { margin: 5px 0 2px; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+.taxrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.taxrow:active { transform: scale(.985); }
+.tx-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tx-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.tx-sub { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+.tx-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.ttag { padding: 1px 7px 2px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.ttag.soon { color: var(--amber); background: var(--amber-bg); }
+.ttag.ok { color: var(--green); background: var(--green-bg); }
+.tx-day { font-size: 13px; font-weight: 700; }
+.taxrow[aria-checked="true"] .tx-name,
+.taxrow[aria-checked="true"] .tx-day { color: var(--quiet); }
+
+/* ── official links ───────────────────── */
+.links h2 { margin: 0 0 2px; }
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 0;
+  text-decoration: none;
+  transition: transform .12s ease-out;
+}
+.links a:active { transform: scale(.985); }
+.lm { flex: 1; min-width: 0; }
+.links b { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.links small { display: block; font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+.links .glyph { color: var(--faint); }
+
+/* ── costs ────────────────────────────── */
+.sumgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sumcell { min-width: 0; }
+.sl { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+.sv { margin-top: 2px; font-size: 27px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.sv span { margin-left: 2px; font-size: 15px; font-weight: 600; color: var(--quiet); }
+.sum-note { margin: 8px 0 0; font-size: 12.5px; color: var(--quiet); }
+
+.cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cat {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.cat.on { background: var(--key); color: var(--on-key); }
+.cat:active { transform: scale(.97); }
+
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 8px; margin-top: 10px; }
+.formcard .fld + .fld, .formcard .frow + .fld { margin-top: 8px; }
+#expAmt { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+.addbtn { width: 100%; min-height: 50px; margin-top: 10px; font-size: 15px; }
+
+.listcard { padding-top: 4px; padding-bottom: 6px; }
+.exp { display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 9px 0; }
+.ex-main { flex: 1; min-width: 0; }
+.ex-top { display: flex; align-items: baseline; gap: 8px; }
+.ex-cat { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c5); flex: none; }
+.ex-cat.c0 .dot { background: var(--c0); }
+.ex-cat.c1 .dot { background: var(--c1); }
+.ex-cat.c2 .dot { background: var(--c2); }
+.ex-cat.c3 .dot { background: var(--c3); }
+.ex-cat.c4 .dot { background: var(--c4); }
+.ex-cat.c5 .dot { background: var(--c5); }
+.ex-amt { margin-left: auto; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.ex-sub { margin-top: 2px; font-size: 12.5px; color: var(--quiet); line-height: 1.4; overflow-wrap: anywhere; }
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--quiet);
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.iconbtn:active { transform: scale(.94); background: var(--fill); }
+.exp.confirm { gap: 8px; }
+.ctxt { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; }
+.empty { margin: 0; padding: 18px 0; font-size: 13.5px; color: var(--quiet); text-align: center; }
+
+/* ── toast ────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .18s ease-out, transform .18s ease-out;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ══════════ 사고 대처 탭 (ac-*) ══════════ */
+:root {
+  --ac-hero: #A61B12;
+  --ac-hero-done: #0E6B3E;
+  --ac-on-hero: #FFFFFF;
+  --ac-btn-amber: #F2A20C;
+  --ac-on-btn-amber: #1C1300;
+  --ac-check-ink: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ac-hero: #C22E25;
+    --ac-hero-done: #1E6B48;
+    --ac-on-hero: #FFFFFF;
+    --ac-btn-amber: #E8A21C;
+    --ac-on-btn-amber: #1A1202;
+    --ac-check-ink: #101114;
+  }
+}
+
+.ac-hero {
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+  background: var(--ac-hero);
+  color: var(--ac-on-hero);
+  transition: background-color .2s ease-out;
+}
+.ac-hero.all { background: var(--ac-hero-done); }
+.ac-hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ac-hero-label { font-size: 13px; font-weight: 700; color: rgb(255 255 255 / .92); }
+.ac-hero-count { font-size: 15px; font-weight: 800; color: var(--ac-on-hero); white-space: nowrap; }
+.ac-hero-next { margin: 4px 0 12px; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; color: var(--ac-on-hero); }
+.ac-bar { height: 8px; border-radius: 999px; background: rgb(255 255 255 / .28); overflow: hidden; }
+.ac-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: #FFFFFF; transition: width .2s ease-out; }
+.ac-hero-sub { margin: 10px 0 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: rgb(255 255 255 / .92); }
+
+.ac-subs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ac-subtab {
+  min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;
+  cursor: pointer; transition: transform .12s ease-out;
+}
+.ac-subtab.on { background: var(--key); color: var(--on-key); }
+.ac-subtab:active { transform: scale(.97); }
+@media (max-width: 350px) { .ac-subtab { font-size: 11.5px; padding: 0 2px; } }
+
+.ac-subpanel { min-width: 0; }
+.ac-subpanel[hidden] { display: none; }
+.ac-subpanel > * + * { margin-top: 10px; }
+
+.ac-steps { display: block; }
+.ac-step { background: var(--card); border-radius: 20px; padding: 16px 16px 14px; display: grid; gap: 10px; }
+.ac-step + .ac-step { margin-top: 10px; }
+.ac-step-head { display: grid; grid-template-columns: 34px minmax(0, 1fr) 52px; gap: 10px; align-items: start; }
+.ac-step-num { font-size: 38px; font-weight: 800; line-height: .95; letter-spacing: -0.02em; color: var(--ac-hero); text-align: center; padding-top: 2px; }
+.ac-step.done .ac-step-num { color: var(--green); }
+.ac-step-title { margin: 0; font-size: 17.5px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.ac-step-desc { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; }
+.ac-chk {
+  width: 52px; height: 52px; padding: 0; display: grid; place-items: center;
+  border-radius: 12px; border: 2px solid var(--faint); background: transparent; color: var(--ac-check-ink);
+  cursor: pointer; transition: transform .12s ease-out, background-color .15s ease-out, border-color .15s ease-out;
+}
+.ac-chk .glyph { width: 28px; height: 28px; opacity: 0; transition: opacity .12s ease-out; }
+.ac-chk[aria-checked="true"] { background: var(--green); border-color: var(--green); }
+.ac-chk[aria-checked="true"] .glyph { opacity: 1; }
+.ac-chk:active { transform: scale(.94); }
+.ac-step-acts { display: grid; gap: 8px; }
+.ac-warn {
+  display: flex; gap: 7px; align-items: flex-start; margin: 0; padding: 10px 12px;
+  border-radius: 12px; background: var(--amber-bg); color: var(--amber);
+  font-size: 13px; font-weight: 700; line-height: 1.45;
+}
+.ac-warn .glyph { width: 17px; height: 17px; margin-top: 1px; }
+.ac-note { display: flex; gap: 7px; align-items: flex-start; margin: 0; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+.ac-note .glyph { width: 17px; height: 17px; margin-top: 1px; color: var(--faint); }
+
+.ac-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 12px;
+  font: inherit; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+  text-align: center; text-decoration: none; cursor: pointer; transition: transform .12s ease-out;
+}
+.ac-btn:active { transform: scale(.97); }
+.ac-btn .glyph { width: 19px; height: 19px; }
+.ac-btn-tel, .ac-btn-danger { background: var(--ac-hero); color: var(--ac-on-hero); }
+.ac-btn-key { background: var(--key); color: var(--on-key); }
+.ac-btn-fill { background: var(--fill); color: var(--text); }
+
+.ac-reset { display: grid; gap: 8px; }
+.ac-confirm { display: grid; gap: 10px; }
+.ac-confirm[hidden] { display: none; }
+.ac-confirm > span { font-size: 14px; font-weight: 700; }
+.ac-confirm-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.ac-cardhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ac-cardhead h2 { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.ac-count { font-size: 13px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.ac-cap { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+.ac-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+@media (min-width: 640px) { .ac-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ac-photo {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: center;
+  width: 100%; min-height: 60px; padding: 10px 12px; border: 0; border-radius: 12px;
+  background: var(--fill); color: var(--text); text-align: left; font: inherit;
+  cursor: pointer; transition: transform .12s ease-out;
+}
+.ac-photo:active { transform: scale(.98); }
+.ac-photo .ac-box {
+  width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--quiet);
+  display: grid; place-items: center; color: var(--ac-check-ink);
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+.ac-photo .ac-box .glyph { width: 16px; height: 16px; opacity: 0; transition: opacity .12s ease-out; }
+.ac-photo[aria-checked="true"] .ac-box { background: var(--green); border-color: var(--green); }
+.ac-photo[aria-checked="true"] .ac-box .glyph { opacity: 1; }
+.ac-ptitle { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+.ac-psub { display: block; margin-top: 1px; font-size: 12px; line-height: 1.4; color: var(--quiet); }
+.ac-photo[aria-checked="true"] .ac-ptitle { color: var(--quiet); }
+
+.ac-privacy {
+  display: flex; gap: 7px; align-items: flex-start; margin: 8px 0 0; padding: 10px 12px;
+  border-radius: 12px; background: var(--fill); font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet);
+}
+.ac-privacy .glyph { width: 17px; height: 17px; margin-top: 1px; color: var(--faint); }
+.ac-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+@media (min-width: 560px) {
+  .ac-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-fields .ac-wide { grid-column: 1 / -1; }
+}
+
+.ac-sect { margin: 8px 2px 0; display: flex; align-items: baseline; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.ac-sect:first-child { margin-top: 0; }
+.ac-sect-sub { font-size: 12px; font-weight: 600; color: var(--quiet); }
+
+.ac-callbtn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 80px; padding: 14px 18px; border-radius: 20px; text-decoration: none;
+  transition: transform .12s ease-out;
+}
+.ac-callbtn:active { transform: scale(.98); }
+.ac-callbtn.red { background: var(--ac-hero); color: var(--ac-on-hero); }
+.ac-callbtn.amber { background: var(--ac-btn-amber); color: var(--ac-on-btn-amber); }
+.ac-callbtn b { display: block; font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: 0.01em; }
+.ac-callbtn small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; line-height: 1.35; opacity: .95; }
+.ac-callbtn .glyph { width: 24px; height: 24px; }
+
+.card.ac-calllist { display: grid; gap: 8px; padding: 12px; }
+@media (min-width: 600px) { .card.ac-calllist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ac-ins {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 60px; padding: 10px 14px; border-radius: 12px; background: var(--fill);
+  text-decoration: none; color: var(--text); transition: transform .12s ease-out;
+}
+.ac-ins:active { transform: scale(.98); }
+.ac-ins-l { min-width: 0; }
+.ac-ins-l b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.ac-ins-l small { display: block; margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+.ac-ins-r { display: inline-flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.ac-ins-r .glyph { width: 17px; height: 17px; color: var(--quiet); }
+
+.ac-tip h3 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+.ac-tip ul { margin: 8px 0 0; padding-left: 18px; }
+.ac-tip li { font-size: 14px; line-height: 1.55; }
+.ac-tip li + li { margin-top: 6px; }
+.ac-tip li::marker { color: var(--ac-hero); }
+.ac-foot { margin: 4px 2px 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+
+/* ══════════ 세차·정비·보험 탭 (ws-*) ══════════ */
+.ws-subs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ws-subtab {
+  min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;
+  cursor: pointer; transition: transform .12s ease-out;
+}
+.ws-subtab.on { background: var(--key); color: var(--on-key); }
+.ws-subtab:active { transform: scale(.97); }
+@media (max-width: 350px) { .ws-subtab { font-size: 11.5px; padding: 0 2px; } }
+.ws-subpanel { min-width: 0; }
+.ws-subpanel[hidden] { display: none; }
+.ws-subpanel > * + * { margin-top: 10px; }
+.ws-count { font-size: 13px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.man + .fld { margin-top: 8px; }
+.btn[hidden] { display: none; }
+.ct-t { display: block; font-weight: 700; }
+.ct-d { display: block; margin-top: 1px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--quiet); }
+.rp-item { font-weight: 700; color: var(--text); }
+/* ── footer (웹) ──────────────────────── */
+.foot { margin-top: 28px; padding: 18px 2px 6px; border-top: 1px solid var(--fill); color: var(--quiet); font-size: 12.5px; line-height: 1.6; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .12s ease-out; }
+.foot-links a:active { transform: scale(.98); }
+.foot p { margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.6v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 7.5h3.2L8.2 5.5h7.6l1.5 2h3.2v11h-17z"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 9l6.5 6.5L18.5 9"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+  <symbol id="glyph-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="glyph-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M4 20l1-4.5L16.4 4.1l3.5 3.5L8.5 19 4 20Z"/></symbol>
+  <symbol id="glyph-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 3.2c.6-.6 1.6-.5 2.1.2l1.9 2.6c.4.6.4 1.4-.1 1.9l-1 1a14.6 14.6 0 0 0 5.6 5.6l1-1c.5-.5 1.3-.5 1.9-.1l2.6 1.9c.7.5.8 1.5.2 2.1l-1.3 1.3c-.9.9-2.2 1.2-3.4.8A21 21 0 0 1 5.5 8.1c-.4-1.2-.1-2.5.8-3.4l1.3-1.5Z"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="glyph-receipt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M6 3h12v18l-2.2-1.5L13.6 21 12 19.5 10.4 21 8.2 19.5 6 21V3Zm3 4.8h6M9 11.8h6M9 15.8h3.5"/></symbol>
+  <symbol id="glyph-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 2.5l3.5 3.5L17 9.5M20.5 6H8a4 4 0 0 0-4 4v1M7 21.5L3.5 18 7 14.5M3.5 18H16a4 4 0 0 0 4-4v-1"/></symbol>
+  <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5v5.5h5.5M4.9 10.5a7.8 7.8 0 1 1 1.8 7.6"/></symbol>
+  <symbol id="glyph-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 7h14M9.2 7V4.8h5.6V7M7.2 7l.9 12h7.8l.9-12"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <h1>내 차 소모품·자동차세·보험 관리기</h1>
+    <p>주행거리와 날짜만 넣으면 교체 시기·만기일·유지비를 한눈에 정리하고, 사고 대처와 세차·정비·보험 갱신까지 챙겨 드려요.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab on" type="button" role="tab" data-tab="parts" aria-pressed="true">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>소모품
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="due" aria-pressed="false">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>만기
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="cost" aria-pressed="false">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>비용
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="accident" aria-pressed="false">
+      <span class="tab-emoji" aria-hidden="true">🚨</span>사고
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="wash" aria-pressed="false">
+      <span class="tab-emoji" aria-hidden="true">🧼</span>세차·보험
+    </button>
+  </nav>
+
+  <main>
+    <!-- ── 탭 1: 소모품 교체 주기 ── -->
+    <section class="panel" id="panel-parts" role="tabpanel" aria-label="소모품 교체 주기">
+      <div class="hero">
+        <label class="hero-label" for="odo">현재 주행거리</label>
+        <div class="odo-field">
+          <input id="odo" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="현재 주행거리(km)">
+          <span class="odo-unit">km</span>
+          <svg class="glyph odo-edit" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        </div>
+        <p class="hero-sub" id="heroSub">계기판의 총 주행거리를 눌러 입력해 주세요</p>
+      </div>
+
+      <div class="parts" id="parts"></div>
+
+      <p class="tips">주기는 일반적인 참고값이에요. 차량 매뉴얼과 정비소 안내를 우선하세요.</p>
+    </section>
+
+    <!-- ── 탭 2: 만기·정비 일정 ── -->
+    <section class="panel" id="panel-due" role="tabpanel" aria-label="만기·정비 일정" hidden>
+      <article class="card">
+        <div class="dh">
+          <h2>자동차보험 만기일</h2>
+          <span class="badge none" id="insBadge">날짜 입력</span>
+        </div>
+        <div class="dday none" id="insDday">미입력</div>
+        <p class="dsub" id="insSub"></p>
+        <label class="dfield">
+          <span class="fl">만기일</span>
+          <input type="date" id="insDate" aria-label="자동차보험 만기일">
+        </label>
+        <div class="chk-wrap" id="insChk"></div>
+      </article>
+
+      <article class="card">
+        <div class="dh">
+          <h2>자동차 정기검사 만기일</h2>
+          <span class="badge none" id="inspBadge">날짜 입력</span>
+        </div>
+        <div class="dday none" id="inspDday">미입력</div>
+        <p class="dsub" id="inspSub"></p>
+        <label class="dfield">
+          <span class="fl">검사 유효기간 만료일</span>
+          <input type="date" id="inspDate" aria-label="자동차 정기검사 만료일">
+        </label>
+        <p class="tiny">비사업용 승용차는 신차 등록 후 5년 뒤 첫 검사, 그 뒤로는 2년마다 검사해요(2025년 이후 등록 차량 기준).</p>
+        <div class="chk-wrap" id="inspChk"></div>
+      </article>
+
+      <article class="card">
+        <div class="dh">
+          <h2>자동차세 납부 일정</h2>
+        </div>
+        <p class="cap">1월 연납은 연세액의 약 4.6%를 아낄 수 있고, 6월·12월은 정기분이에요. 1월 연납 기간은 해마다 조금씩 달라요(보통 1.16~1.31, 2월 초까지 연장되기도 해요).</p>
+        <div id="taxList"></div>
+      </article>
+
+      <article class="card links">
+        <h2>공식 확인 사이트</h2>
+        <a href="https://www.car.go.kr" target="_blank" rel="noopener">
+          <span class="lm"><b>자동차리콜센터</b><small>내 차 리콜·무상수리 대상 조회 · car.go.kr</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">
+          <span class="lm"><b>위택스</b><small>자동차세 연납 신청·지방세 납부 · wetax.go.kr</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+        <a href="https://www.cyberts.kr" target="_blank" rel="noopener">
+          <span class="lm"><b>교통안전공단 사이버검사소</b><small>정기검사 예약·검사소 찾기 · cyberts.kr</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+        </a>
+      </article>
+    </section>
+
+    <!-- ── 탭 3: 정비·주유 비용 메모 ── -->
+    <section class="panel" id="panel-cost" role="tabpanel" aria-label="정비·주유 비용 메모" hidden>
+      <article class="card">
+        <div class="sumgrid">
+          <div class="sumcell">
+            <div class="sl">이번 달 유지비</div>
+            <div class="sv" id="monthSum">0<span>원</span></div>
+          </div>
+          <div class="sumcell">
+            <div class="sl">누적 유지비</div>
+            <div class="sv" id="totalSum">0<span>원</span></div>
+          </div>
+        </div>
+        <p class="sum-note" id="sumNote"></p>
+      </article>
+
+      <article class="card formcard">
+        <h2>유지비 기록 추가</h2>
+        <div class="cats" id="cats" role="group" aria-label="항목 선택">
+          <button class="cat on" type="button" data-cat="주유" aria-pressed="true">주유</button>
+          <button class="cat" type="button" data-cat="정비" aria-pressed="false">정비</button>
+          <button class="cat" type="button" data-cat="세차" aria-pressed="false">세차</button>
+          <button class="cat" type="button" data-cat="주차" aria-pressed="false">주차</button>
+          <button class="cat" type="button" data-cat="보험" aria-pressed="false">보험</button>
+        </div>
+        <div class="frow">
+          <label class="fld">
+            <span class="fl">금액</span>
+            <span class="fi"><input id="expAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="fu">원</span></span>
+          </label>
+          <label class="fld">
+            <span class="fl">날짜</span>
+            <span class="fi"><input id="expDate" type="date" aria-label="날짜"></span>
+          </label>
+        </div>
+        <label class="fld">
+          <span class="fl">메모</span>
+          <span class="fi"><input id="expMemo" type="text" maxlength="40" autocomplete="off" placeholder="예: 셀프 주유 40L"></span>
+        </label>
+        <button class="btn btn-key addbtn" id="expAdd" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>기록 추가
+        </button>
+      </article>
+
+      <article class="card listcard">
+        <div id="expList"></div>
+      </article>
+    </section>
+
+    <!-- ── 탭 4: 사고 대처 ── -->
+    <section class="panel" id="panel-accident" role="tabpanel" aria-label="교통사고 대처" hidden>
+      <div class="ac-hero" id="acHero">
+        <div class="ac-hero-top">
+          <span class="ac-hero-label">지금 할 일</span>
+          <span class="ac-hero-count" id="acHeroCount">0 / 6</span>
+        </div>
+        <h2 class="ac-hero-next" id="acHeroNext">1. 비상등 켜고 안전 확보</h2>
+        <div class="ac-bar" aria-hidden="true"><i id="acHeroBar"></i></div>
+        <p class="ac-hero-sub" id="acHeroSub">끝난 단계는 오른쪽 체크를 눌러 표시하세요.</p>
+      </div>
+
+      <div class="ac-subs" id="acSubs" role="group" aria-label="사고 대처 메뉴">
+        <button class="ac-subtab on" type="button" data-acsub="steps" aria-pressed="true">긴급 대처 6단계</button>
+        <button class="ac-subtab" type="button" data-acsub="photos" aria-pressed="false">사진 8장·메모</button>
+        <button class="ac-subtab" type="button" data-acsub="calls" aria-pressed="false">전화번호</button>
+      </div>
+
+      <!-- 4-1: 긴급 대처 6단계 -->
+      <div class="ac-subpanel" id="acPanelSteps">
+        <div class="ac-steps" id="acSteps">
+          <!-- 1 -->
+          <article class="ac-step" data-step="1">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">1</span>
+              <div>
+                <h2 class="ac-step-title">비상등 켜고 안전 확보</h2>
+                <p class="ac-step-desc">비상등을 켜고, 차를 움직일 수 있으면 갓길 등 안전한 곳으로 옮기세요. 뒤에서 오는 차가 볼 수 있는 곳에 안전삼각대를 세우고, 사람은 가드레일 밖으로 대피하세요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="1" aria-label="1단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <p class="ac-warn"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg><span>고속도로에서는 차 안이나 갓길에 서 있지 말고, 바로 가드레일 밖으로!</span></p>
+            <p class="ac-note"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>고속도로 2차 사고는 치사율이 일반 사고의 약 6배. 밤에는 경광등(섬광신호)도 켜 두세요.</span></p>
+          </article>
+
+          <!-- 2 -->
+          <article class="ac-step" data-step="2">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">2</span>
+              <div>
+                <h2 class="ac-step-title">다친 사람 확인 → 119</h2>
+                <p class="ac-step-desc">다친 사람이 있으면 즉시 119에 신고하고 구급대 안내를 받으세요. 크게 다친 사람은 함부로 옮기지 마세요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="2" aria-label="2단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <div class="ac-step-acts">
+              <a class="ac-btn ac-btn-tel" href="tel:119"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 구급·화재 신고</a>
+            </div>
+            <p class="ac-note"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>통증이 없어 보여도 목·허리 충격은 나중에 나타나요. 나중에 병원 진료 기록을 남기세요.</span></p>
+          </article>
+
+          <!-- 3 -->
+          <article class="ac-step" data-step="3">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">3</span>
+              <div>
+                <h2 class="ac-step-title">현장 사진·동영상 촬영</h2>
+                <p class="ac-step-desc">차를 움직이기 전에 원거리 전체 모습부터 찍으세요. 파손 부위, 차선과 바퀴 위치, 번호판, 신호등까지 여러 각도로 남기세요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="3" aria-label="3단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <div class="ac-step-acts">
+              <button class="ac-btn ac-btn-key" type="button" data-goto="photos"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>증거 사진 체크리스트 열기</button>
+            </div>
+            <p class="ac-note"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>사진과 영상은 과실 비율을 가르는 가장 중요한 증거예요. 8장 체크리스트를 따라가 보세요.</span></p>
+          </article>
+
+          <!-- 4 -->
+          <article class="ac-step" data-step="4">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">4</span>
+              <div>
+                <h2 class="ac-step-title">경찰 신고 112 (필요할 때)</h2>
+                <p class="ac-step-desc">사람이 다쳤거나, 음주·뺑소니·무면허, 신호위반 같은 12대 중과실이 의심되거나, 상대가 합의를 거부하면 112에 신고하세요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="4" aria-label="4단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <div class="ac-step-acts">
+              <a class="ac-btn ac-btn-tel" href="tel:112"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>112 경찰 신고</a>
+            </div>
+            <p class="ac-note"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>신고 후 받은 접수번호는 ‘사진 8장·메모’에 적어 두세요.</span></p>
+          </article>
+
+          <!-- 5 -->
+          <article class="ac-step" data-step="5">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">5</span>
+              <div>
+                <h2 class="ac-step-title">내 보험사 사고접수</h2>
+                <p class="ac-step-desc">내 자동차보험사에 사고를 접수하세요. 차량번호, 사고 일시·장소, 상대 차량번호와 상황을 말하면 접수번호와 담당자를 안내받아요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="5" aria-label="5단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <div class="ac-step-acts">
+              <button class="ac-btn ac-btn-key" type="button" data-goto="calls"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>보험사 사고접수 번호 보기</button>
+            </div>
+            <p class="ac-note"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>내 보험사에 접수하면 상대 보험사와의 협의는 보험사가 진행해요. 접수번호와 담당자 이름을 메모하세요.</span></p>
+          </article>
+
+          <!-- 6 -->
+          <article class="ac-step" data-step="6">
+            <div class="ac-step-head">
+              <span class="ac-step-num" aria-hidden="true">6</span>
+              <div>
+                <h2 class="ac-step-title">상대방 정보·블랙박스 백업</h2>
+                <p class="ac-step-desc">상대 운전자의 이름·연락처·차량번호·보험사를 메모하고, 블랙박스 영상을 덮어쓰기 전에 휴대폰이나 메모리카드로 꼭 옮겨 두세요.</p>
+              </div>
+              <button class="ac-chk" type="button" role="checkbox" aria-checked="false" data-step-chk="6" aria-label="6단계 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></button>
+            </div>
+            <p class="ac-warn"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg><span>현장에서 합의를 서두르지 마세요! 과실 판단은 보험사에 맡기고, “보험사에서 이야기하자”고 말하면 돼요.</span></p>
+            <div class="ac-step-acts">
+              <button class="ac-btn ac-btn-key" type="button" data-goto="photos" data-goto-target="#acMemoCard"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>상대방 정보 메모하러 가기</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card ac-reset">
+          <button class="ac-btn ac-btn-fill" id="acResetBtn" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>체크 처음부터 다시하기</button>
+          <div class="ac-confirm" id="acResetConfirm" hidden>
+            <span>체크한 6단계를 모두 지울까요?</span>
+            <div class="ac-confirm-acts">
+              <button class="ac-btn ac-btn-fill" id="acResetCancel" type="button">취소</button>
+              <button class="ac-btn ac-btn-danger" id="acResetOk" type="button">초기화</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4-2: 필수 증거 사진 8장 & 현장 메모 -->
+      <div class="ac-subpanel" id="acPanelPhotos" hidden>
+        <article class="card">
+          <div class="ac-cardhead">
+            <h2>꼭 찍어야 할 사진 8장</h2>
+            <span class="ac-count" id="acPhotoCount">0 / 8</span>
+          </div>
+          <p class="ac-cap">차를 옮기기 전, 안전이 확인된 뒤에 찍으세요. 멀리서 전체 모습부터!</p>
+          <div class="ac-photos" id="acPhotos">
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="1">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">근접 파손 부위 ① · 내 차</span><span class="ac-psub">긁힘·찌그러진 곳을 정면과 45도에서</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="2">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">근접 파손 부위 ② · 상대 차</span><span class="ac-psub">상대 차 손상도 같은 방법으로</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="3">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">원거리 전체 구도</span><span class="ac-psub">두 차량과 주변 도로를 한 화면에</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="4">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">바퀴·차선 각도</span><span class="ac-psub">중앙선·정지선과 바퀴 위치가 보이게</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="5">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">상대 차량 번호판</span><span class="ac-psub">읽히도록 가까이, 한 장 더 넉넉히</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="6">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">신호등·표지판</span><span class="ac-psub">사고 지점의 신호·제한속도·도로 표지</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="7">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">사고 지점 위치</span><span class="ac-psub">주변 건물·이정표·내비 화면까지</span></span>
+            </button>
+            <button class="ac-photo" type="button" role="checkbox" aria-checked="false" data-photo="8">
+              <span class="ac-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span><span class="ac-ptitle">블랙박스 메모리 상태</span><span class="ac-psub">영상이 녹화 중인지 확인하고 메모리칩 보관</span></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="card" id="acMemoCard">
+          <div class="ac-cardhead">
+            <h2>사고 현장 메모</h2>
+          </div>
+          <p class="ac-privacy"><svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg><span>입력한 정보는 내 기기에만 저장되며 스토어에는 공유되지 않아요.</span></p>
+          <p class="ac-cap">입력하는 대로 자동 저장돼요.</p>
+          <div class="ac-fields">
+            <label class="fld">
+              <span class="fl">사고 일시</span>
+              <span class="fi"><input type="datetime-local" id="acNoteWhen" data-note="ac_note_when" aria-label="사고 일시"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">사고 위치</span>
+              <span class="fi"><input type="text" id="acNotePlace" data-note="ac_note_place" maxlength="80" autocomplete="off" placeholder="예: 시내 4차로 교차로 앞"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">상대 차량번호</span>
+              <span class="fi"><input type="text" id="acNotePlate" data-note="ac_note_plate" maxlength="20" autocomplete="off" placeholder="예: 123가 4567"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">상대 이름</span>
+              <span class="fi"><input type="text" id="acNoteName" data-note="ac_note_other_name" maxlength="30" autocomplete="off" placeholder="성함"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">상대 연락처</span>
+              <span class="fi"><input type="tel" id="acNotePhone" data-note="ac_note_other_phone" maxlength="20" autocomplete="off" inputmode="tel" placeholder="상대가 적어준 번호"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">상대 보험사</span>
+              <span class="fi"><input type="text" id="acNoteIns" data-note="ac_note_other_ins" maxlength="30" autocomplete="off" placeholder="예: 보험사명 또는 미확인"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">목격자</span>
+              <span class="fi"><input type="text" id="acNoteWitness" data-note="ac_note_witness" maxlength="60" autocomplete="off" placeholder="성함·연락처 (있을 때만)"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">경찰 접수번호</span>
+              <span class="fi"><input type="text" id="acNotePolice" data-note="ac_note_police" maxlength="40" autocomplete="off" placeholder="112 신고 후 받은 번호"></span>
+            </label>
+            <label class="fld ac-wide">
+              <span class="fl">내 보험사 접수번호</span>
+              <span class="fi"><input type="text" id="acNoteClaim" data-note="ac_note_claim" maxlength="40" autocomplete="off" placeholder="사고접수 후 문자로 받은 번호"></span>
+            </label>
+          </div>
+          <div class="ac-confirm" id="acMemoConfirm" style="margin-top:12px">
+            <button class="ac-btn ac-btn-fill" id="acMemoClearBtn" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>메모 비우기</button>
+          </div>
+          <div class="ac-confirm" id="acMemoConfirmBar" hidden style="margin-top:12px">
+            <span>메모를 모두 지울까요?</span>
+            <div class="ac-confirm-acts">
+              <button class="ac-btn ac-btn-fill" id="acMemoCancel" type="button">취소</button>
+              <button class="ac-btn ac-btn-danger" id="acMemoOk" type="button">지우기</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4-3: 긴급·보험사 전화 -->
+      <div class="ac-subpanel" id="acPanelCalls" hidden>
+        <h2 class="ac-sect">긴급 전화</h2>
+
+        <a class="ac-callbtn red" href="tel:112">
+          <span><b>112</b><small>경찰 · 인명 피해, 음주·뺑소니, 합의 거부</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        </a>
+        <a class="ac-callbtn red" href="tel:119">
+          <span><b>119</b><small>구급·화재 · 다친 사람이 있을 때</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        </a>
+        <a class="ac-callbtn amber" href="tel:15882504">
+          <span><b>1588-2504</b><small>한국도로공사 · 고속도로 무료 긴급견인 (안전지대까지)</small></span>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        </a>
+
+        <h2 class="ac-sect">자동차보험 사고접수 <span class="ac-sect-sub">24시간 · 눌러서 바로 전화</span></h2>
+
+        <div class="card ac-calllist">
+          <a class="ac-ins" href="tel:15885114">
+            <span class="ac-ins-l"><b>삼성화재</b><small>ARS 1번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1588-5114<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15885656">
+            <span class="ac-ins-l"><b>현대해상</b><small>ARS 2번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1588-5656<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15880100">
+            <span class="ac-ins-l"><b>DB손해보험</b><small>ARS 2번 → 1번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1588-0100<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15440114">
+            <span class="ac-ins-l"><b>KB손해보험</b><small>ARS 1번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1544-0114<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15667711">
+            <span class="ac-ins-l"><b>메리츠화재</b><small>자동차 사고접수 · 24시간</small></span>
+            <span class="ac-ins-r">1566-7711<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15668000">
+            <span class="ac-ins-l"><b>한화손해보험</b><small>ARS 1번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1566-8000<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15661566">
+            <span class="ac-ins-l"><b>AXA손해보험</b><small>ARS 3번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1566-1566<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15660300">
+            <span class="ac-ins-l"><b>캐롯손해보험</b><small>한화손보 캐롯 · ARS 1번 사고접수</small></span>
+            <span class="ac-ins-r">1566-0300<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15663000">
+            <span class="ac-ins-l"><b>하나손해보험</b><small>자동차 사고접수 · 24시간</small></span>
+            <span class="ac-ins-r">1566-3000<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+          <a class="ac-ins" href="tel:15883344">
+            <span class="ac-ins-l"><b>롯데손해보험</b><small>ARS 2번 → 1번 · 자동차 사고접수</small></span>
+            <span class="ac-ins-r">1588-3344<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+          </a>
+        </div>
+
+        <p class="ac-foot">번호는 2026년 12월 손해보험협회 자동차보험 종합포털과 각 보험사 안내에서 확인했어요. ARS 메뉴는 바뀔 수 있으니 안내 음성을 따라 주세요. 내 보험사가 목록에 없으면 보험증권이나 앱에 적힌 번호로 거세요.</p>
+
+        <h2 class="ac-sect">사고 유형별 주의사항</h2>
+
+        <article class="card ac-tip">
+          <h3>접촉사고</h3>
+          <ul>
+            <li>안전 확보와 사진 촬영이 끝났으면 보험사 접수부터 하세요.</li>
+            <li>현장에서 과실을 단정하지 말고 “보험사와 처리하겠다”고 말하세요.</li>
+            <li>현금 합의나 선금 요구는 거절하고, 접수번호를 문자로 받아 두세요.</li>
+            <li>상대가 연락처를 주지 않거나 자리를 뜨면 112에 신고하고 번호판을 찍어 두세요.</li>
+          </ul>
+        </article>
+
+        <article class="card ac-tip">
+          <h3>사설 렉카·견인 거절</h3>
+          <ul>
+            <li>고속도로에서는 한국도로공사 1588-2504 긴급견인이 먼저예요. 가까운 휴게소·졸음쉼터까지 무료로 옮겨 줘요.</li>
+            <li>먼저 온 사설 견인차가 정비소를 지정하거나 요금을 크게 부르면 거절하고, 보험사 긴급출동이나 도로공사 안내를 받으세요.</li>
+            <li>차량 등록증·신분증을 맡기거나 빈 계약서에 서명하지 마세요.</li>
+            <li>견인 전에 도착지와 요금을 메모하고, 보험사 긴급출동 무료 횟수를 확인하세요.</li>
+          </ul>
+        </article>
+
+        <article class="card ac-tip">
+          <h3>음주·뺑소니 사고</h3>
+          <ul>
+            <li>상대가 음주가 의심되면 다투지 말고 112에 즉시 신고하세요. 경찰이 올 때까지 번호판과 차종을 찍어 두세요.</li>
+            <li>가해 차가 도주하면 번호판·차종·도주 방향을 적고 112에 신고한 뒤 주변 CCTV와 블랙박스 차량을 확인하세요.</li>
+            <li>인명 피해가 있으면 조치 없이 현장을 떠나지 마세요. 떠나면 뺑소니로 처벌받을 수 있어요.</li>
+            <li>음주 사고는 보험 처리와 별개로 경찰 조사가 진행돼요. 상대가 합의를 제안해도 경찰 신고를 먼저 하세요.</li>
+          </ul>
+        </article>
+
+        <p class="ac-foot">이 앱은 일반적인 대처 안내로, 법률·보험 자문이 아니에요. 보험사·경찰·구급대의 안내를 우선하세요.</p>
+      </div>
+    </section>
+
+    <!-- ── 탭 5: 세차·정비·보험 ── -->
+    <section class="panel" id="panel-wash" role="tabpanel" aria-label="세차·정비·보험 관리" hidden>
+      <div class="ws-subs" id="wsSubs" role="group" aria-label="세차·보험 메뉴">
+        <button class="ws-subtab on" type="button" data-wssub="wash" aria-pressed="true">🧼 세차</button>
+        <button class="ws-subtab" type="button" data-wssub="repair" aria-pressed="false">🔧 정비 기록</button>
+        <button class="ws-subtab" type="button" data-wssub="ins" aria-pressed="false">🛡 보험 갱신</button>
+      </div>
+
+      <!-- 5-1: 세차 관리 -->
+      <div class="ws-subpanel" id="wsPanelWash">
+        <article class="card">
+          <div class="dh">
+            <h2>다음 권장 세차일</h2>
+            <span class="badge none" id="washBadge">기록 없음</span>
+          </div>
+          <div class="dday none" id="washDday">미입력</div>
+          <p class="dsub" id="washSub">마지막 세차일과 종류·비용을 기록하면 다음 세차할 날을 계산해 드려요.</p>
+        </article>
+
+        <article class="card">
+          <h2>세차 기록</h2>
+          <div class="cats" id="washTypes" role="group" aria-label="세차 종류">
+            <button class="cat on" type="button" data-wtype="출장세차" aria-pressed="true">출장세차</button>
+            <button class="cat" type="button" data-wtype="손세차" aria-pressed="false">손세차</button>
+            <button class="cat" type="button" data-wtype="자동세차" aria-pressed="false">자동세차</button>
+            <button class="cat" type="button" data-wtype="셀프세차" aria-pressed="false">셀프세차</button>
+          </div>
+          <div class="man">
+            <label class="fld">
+              <span class="fl">마지막 세차일</span>
+              <span class="fi"><input id="washDate" type="date" aria-label="마지막 세차일"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">비용</span>
+              <span class="fi"><input id="washCost" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="fu">원</span></span>
+            </label>
+          </div>
+          <label class="fld">
+            <span class="fl">메모 (선택)</span>
+            <span class="fi"><input id="washMemo" type="text" maxlength="40" autocomplete="off" placeholder="예: 실내 포함, 타이어 광택"></span>
+          </label>
+          <p class="cap">다음 권장 세차일 기준</p>
+          <div class="cats" id="washCycles" role="group" aria-label="권장 세차 주기">
+            <button class="cat" type="button" data-wcycle="7" aria-pressed="false">1주마다</button>
+            <button class="cat on" type="button" data-wcycle="14" aria-pressed="true">2주마다</button>
+            <button class="cat" type="button" data-wcycle="30" aria-pressed="false">한 달마다</button>
+          </div>
+          <button class="btn btn-key addbtn" id="washSave" type="button">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>세차 기록 저장
+          </button>
+          <div class="delbar" id="washDelOpen" hidden>
+            <span></span>
+            <button class="mini" type="button" id="washClear">기록 지우기</button>
+          </div>
+          <div class="delbar" id="washDelBar" hidden>
+            <span>저장된 세차 기록을 지울까요?</span>
+            <button class="mini" type="button" id="washDelCancel">취소</button>
+            <button class="mini danger" type="button" id="washDelOk">지우기</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="dh">
+            <h2>출장세차 맡기기 전 체크리스트</h2>
+            <span class="ws-count" id="washChkCount">0 / 7</span>
+          </div>
+          <p class="cap">맡기기 전에 사진을 남겨 두면 새 스크래치·파손이 생겼을 때 이야기하기 쉬워요.</p>
+          <div id="washChk" class="chk-wrap">
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="scratch">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">외관 스크래치·파손 사전 촬영</span><span class="ct-d">작업 전 차량 둘레를 사진으로 남겨 두세요</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="valuables">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">귀중품·현금·카드·하이패스 꺼내기</span><span class="ct-d">콘솔·글로브박스·트렁크까지 확인</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="parking">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">지하주차장 작업 가능 여부 확인</span><span class="ct-d">높이·수도·전원·작업 공간이 되는지</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="scope">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">작업 범위 확인 (외관·휠·타이어·실내)</span><span class="ct-d">실내 포함인지, 휠·타이어 광택 포함인지</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="notice">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">민감한 부위 미리 알리기</span><span class="ct-d">썬팅·시트 얼룩·새로 긁힌 곳</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="check">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">작업 후 함께 차량 상태 확인</span><span class="ct-d">새 스크래치·파손·누락된 물품</span></span>
+            </button>
+            <button class="chk" type="button" role="checkbox" aria-checked="false" data-wchk="after">
+              <span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span class="ct"><span class="ct-t">세차 후 작동·물때 확인</span><span class="ct-d">와이퍼·선루프·전동 미러·유리 얼룩</span></span>
+            </button>
+          </div>
+          <p class="tiny">작업 전·후 사진과 차량 상태를 함께 확인하세요.</p>
+        </article>
+      </div>
+
+      <!-- 5-2: 정비·유지보수 기록 -->
+      <div class="ws-subpanel" id="wsPanelRepair" hidden>
+        <article class="card">
+          <div class="sumgrid">
+            <div class="sumcell">
+              <div class="sl">정비 기록</div>
+              <div class="sv" id="rpCount">0<span>건</span></div>
+            </div>
+            <div class="sumcell">
+              <div class="sl">누적 정비비</div>
+              <div class="sv" id="rpSum">0<span>원</span></div>
+            </div>
+          </div>
+          <p class="sum-note" id="rpNote">엔진오일·타이어·브레이크처럼 정비소에서 받은 정비를 기록해 두세요.</p>
+        </article>
+
+        <article class="card formcard">
+          <h2>정비 기록 추가</h2>
+          <div class="man">
+            <label class="fld">
+              <span class="fl">날짜</span>
+              <span class="fi"><input id="rpDate" type="date" aria-label="정비 날짜"></span>
+            </label>
+            <label class="fld">
+              <span class="fl">금액</span>
+              <span class="fi"><input id="rpAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><span class="fu">원</span></span>
+            </label>
+          </div>
+          <label class="fld">
+            <span class="fl">항목</span>
+            <span class="fi"><input id="rpItem" type="text" maxlength="40" autocomplete="off" placeholder="예: 엔진오일 교환"></span>
+          </label>
+          <label class="fld">
+            <span class="fl">정비소</span>
+            <span class="fi"><input id="rpShop" type="text" maxlength="30" autocomplete="off" placeholder="예: 동네 카센터 / 브레이크 전문점"></span>
+          </label>
+          <label class="fld">
+            <span class="fl">메모 (선택)</span>
+            <span class="fi"><input id="rpMemo" type="text" maxlength="60" autocomplete="off" placeholder="예: 오일 5W-30, 다음 교체 1만km"></span>
+          </label>
+          <button class="btn btn-key addbtn" id="rpAdd" type="button">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>정비 기록 추가
+          </button>
+        </article>
+
+        <article class="card listcard">
+          <div id="rpList"></div>
+        </article>
+      </div>
+
+      <!-- 5-3: 자동차보험 만기 D-30 비교 -->
+      <div class="ws-subpanel" id="wsPanelIns" hidden>
+        <article class="card">
+          <div class="dh">
+            <h2>자동차보험 만기 D-30 비교</h2>
+            <span class="badge none" id="ins30Badge">날짜 입력</span>
+          </div>
+          <div class="dday none" id="ins30Dday">미입력</div>
+          <p class="dsub" id="ins30Sub">‘만기’ 탭에서 자동차보험 만기일을 입력하면 만기 30일 전부터 비교 시기를 알려 드려요.</p>
+          <button class="btn btn-fill addbtn" type="button" data-goto-tab="due" id="ins30GoDue" hidden>만기일 입력하러 가기</button>
+        </article>
+
+        <article class="card">
+          <div class="dh">
+            <h2>D-30 비교 체크리스트</h2>
+            <span class="ws-count" id="ins30Count">0 / 6</span>
+          </div>
+          <div class="chk-wrap" id="ins30Chk"></div>
+        </article>
+
+        <article class="card">
+          <div class="dh">
+            <h2>할인 특약 체크리스트</h2>
+            <span class="ws-count" id="insDiscCount">0 / 6</span>
+          </div>
+          <p class="cap">해당되는 특약을 눌러 체크해 두고 견적 받을 때 빠짐없이 챙기세요. 할인율·조건은 보험사와 보험시작일마다 달라요.</p>
+          <div class="chk-wrap" id="insDiscChk"></div>
+        </article>
+
+        <article class="card links">
+          <h2>공식 비교 사이트</h2>
+          <a href="https://www.e-insmarket.or.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>보험다모아</b><small>손해보험협회·생명보험협회 운영 · 자동차보험료 비교 · e-insmarket.or.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://carinfo.knia.or.kr/lmxsrv/main/main.do" target="_blank" rel="noopener">
+            <span class="lm"><b>자동차보험 종합포털</b><small>손해보험협회 · 할인·할증요인 조회 · 내 보험 찾기 · carinfo.knia.or.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+        </article>
+
+        <article class="card links">
+          <h2>다이렉트 보험사 공식 사이트</h2>
+          <a href="https://direct.samsungfire.com/" target="_blank" rel="noopener">
+            <span class="lm"><b>삼성화재 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · direct.samsungfire.com</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://direct.hi.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>현대해상 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · direct.hi.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://www.directdb.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>DB손해보험 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · directdb.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://direct.kbcarinsure.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>KB손해보험 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · direct.kbcarinsure.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://store.meritzfire.com/" target="_blank" rel="noopener">
+            <span class="lm"><b>메리츠화재 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · store.meritzfire.com</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://market.hwgeneralins.com/" target="_blank" rel="noopener">
+            <span class="lm"><b>한화손해보험 다이렉트</b><small>다이렉트 자동차보험 견적·가입 · market.hwgeneralins.com</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://www.carrotins.com/" target="_blank" rel="noopener">
+            <span class="lm"><b>캐롯손해보험</b><small>한화손보 캐롯 · 자동차보험 견적·가입 · carrotins.com</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://alice.lotteins.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>롯데손해보험 ALICE</b><small>다이렉트 자동차보험 견적·가입 · alice.lotteins.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://www.axa.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>AXA손해보험</b><small>자동차보험 안내·가입 · axa.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <a href="https://www.hanainsure.co.kr/" target="_blank" rel="noopener">
+            <span class="lm"><b>하나손해보험</b><small>자동차보험 안내·가입 · hanainsure.co.kr</small></span>
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </a>
+          <p class="tiny">제휴·추천 링크가 아닌 각 기관·보험사의 공식 홈페이지예요. 2026년 12월 접속 확인 기준이며, 주소와 서비스는 바뀔 수 있어요.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav class="foot-links" aria-label="다른 무료 도구">
+      <a href="https://spaceid-interior.github.io/korea-bike-guide/" target="_blank" rel="noopener">🚲 국토종주 자전거길 가이드</a>
+      <a href="https://spaceid-interior.github.io/korea-travel-food-guide/" target="_blank" rel="noopener">🗺️ 한국 여행·맛집 가이드</a>
+      <a href="https://spaceid-interior.github.io/korea-fishing-guide/" target="_blank" rel="noopener">🎣 전국 낚시 포인트 가이드</a>
+      <a href="https://spaceid-interior.github.io/spaceid-estimate-calc/" target="_blank" rel="noopener">🏠 아파트 인테리어 견적 계산기</a>
+    </nav>
+    <p>2026년 12월 기준 공개 자료로 만든 무료 도구입니다. 보험료·할인 특약·검사·세금 안내는 참고용이니 각 기관·보험사의 공식 안내를 우선하세요. 입력한 기록은 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다.</p>
+    <p>© 2026 spaceid-interior · <a href="https://spaceid-interior.github.io/" target="_blank" rel="noopener">무료 도구 더 보기</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
+  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function today0() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function isoOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function fmtDot(s) {
+    var d = parseISO(s);
+    return d ? (d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate())) : '';
+  }
+  function fmtKor(s) {
+    var d = parseISO(s);
+    return d ? (d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')') : '';
+  }
+  function monthsDiff(from, to) {
+    var m = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) m -= 1;
+    return m;
+  }
+
+  /* ── toast ── */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+  }
+
+  /* ── tabs ── */
+  var tabs = $$('.tab');
+  var panels = { parts: $('#panel-parts'), due: $('#panel-due'), cost: $('#panel-cost'), accident: $('#panel-accident'), wash: $('#panel-wash') };
+  function showTab(name, save) {
+    if (!panels[name]) name = 'parts';
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== name); });
+    if (name === 'wash') { renderWash(); renderRepairs(); renderIns30(); }
+    if (save) {
+      try { sessionStorage.setItem('car_tab', name); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+  }
+  $('#tabs').addEventListener('click', function (e) {
+    var t = e.target.closest('.tab');
+    if (!t) return;
+    showTab(t.dataset.tab, true);
+  });
+
+  /* ══════════════ TAB 1: 소모품 교체 주기 ══════════════ */
+  var PARTS = [
+    { id: 'oil',         name: '엔진오일 & 필터',  spec: '10,000km마다',          km: 10000 },
+    { id: 'cabin',       name: '에어컨 필터',       spec: '15,000km마다',          km: 15000 },
+    { id: 'wiper',       name: '와이퍼 블레이드',   spec: '6~12개월마다',          months: 12, warnMonths: 6 },
+    { id: 'brake_fluid', name: '브레이크 오일',     spec: '40,000km마다',          km: 40000 },
+    { id: 'brake_pad',   name: '브레이크 패드',     spec: '30,000~50,000km마다',   km: 40000 },
+    { id: 'tire_rotate', name: '타이어 위치 교환',  spec: '10,000km마다',          km: 10000 },
+    { id: 'tire',        name: '타이어 교체',       spec: '50,000km마다',          km: 50000 },
+    { id: 'battery',     name: '배터리',            spec: '40,000~60,000km마다',   km: 50000 },
+    { id: 'mission',     name: '미션오일',          spec: '80,000~100,000km마다',  km: 90000 },
+    { id: 'coolant',     name: '부동액/냉각수',     spec: '80,000km마다',          km: 80000 }
+  ];
+  var PART_BY_ID = {};
+  PARTS.forEach(function (p) { PART_BY_ID[p.id] = p; });
+
+  var BADGE = { ok: '여유', soon: '곧 교체', need: '교체 필요!', wait: '주행거리 입력', none: '기록 없음' };
+  var openId = null, justId = null;
+
+  var odoEl = $('#odo');
+  function odoVal() { var d = digits(get('car_odo')); return d ? parseInt(d, 10) : 0; }
+  function paintOdo() { var v = odoVal(); odoEl.value = v ? num(v) : ''; }
+
+  odoEl.addEventListener('focus', function () {
+    var v = odoVal();
+    odoEl.value = v ? String(v) : '';
+    setTimeout(function () { try { odoEl.select(); } catch (e) {} }, 0);
+  });
+  odoEl.addEventListener('input', function () {
+    var d = digits(odoEl.value).slice(0, 7);
+    odoEl.value = d;
+    if (d) set('car_odo', String(parseInt(d, 10))); else del('car_odo');
+    renderParts();
+    updateHero();
+  });
+  odoEl.addEventListener('blur', paintOdo);
+  odoEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') odoEl.blur(); });
+
+  function readPart(p) {
+    var raw = get('car_' + p.id);
+    if (!raw) return null;
+    var o;
+    try { o = JSON.parse(raw); } catch (e) { return null; }
+    if (!o || typeof o !== 'object') return null;
+    var km = digits(o.km);
+    var date = parseISO(o.date) ? o.date : '';
+    if (!km && !date) return null;
+    return { km: km ? parseInt(km, 10) : null, date: date };
+  }
+  function writePart(p, rec) {
+    set('car_' + p.id, JSON.stringify({ km: rec.km == null ? '' : rec.km, date: rec.date || '' }));
+  }
+  function partState(p, rec, odo) {
+    if (!rec) return { st: 'none' };
+    if (p.months) {
+      if (!rec.date) return { st: 'wait', why: 'nodate' };
+      var m = monthsDiff(parseISO(rec.date), today0());
+      var st = m >= p.months ? 'need' : (m >= p.warnMonths ? 'soon' : 'ok');
+      return { st: st, left: p.months - m };
+    }
+    if (rec.km == null) return { st: 'wait', why: 'dateonly' };
+    if (!odo) return { st: 'wait', why: 'noodo' };
+    var remain = rec.km + p.km - odo;
+    var s2 = remain <= 0 ? 'need' : (remain <= p.km * 0.2 ? 'soon' : 'ok');
+    return { st: s2, remain: remain };
+  }
+  function rightText(p, s) {
+    if (s.st === 'ok' || s.st === 'soon') {
+      if (p.months) return s.left > 0 ? s.left + '개월 남음' : '이번 달 교체';
+      return num(s.remain) + 'km 남음';
+    }
+    if (s.st === 'need') {
+      if (p.months) return s.left < 0 ? Math.abs(s.left) + '개월 지남' : '교체 시기예요';
+      return s.remain < 0 ? num(-s.remain) + 'km 지남' : '교체 시기예요';
+    }
+    if (s.st === 'wait') return s.why === 'dateonly' ? '교체 거리 미입력' : (s.why === 'nodate' ? '교체 날짜 미입력' : '주행거리 필요');
+    return '눌러서 기록';
+  }
+
+  var partsHost = $('#parts');
+
+  function renderParts() {
+    var odo = odoVal();
+    var today = today0();
+    partsHost.innerHTML = PARTS.map(function (p) {
+      var rec = readPart(p);
+      var s = partState(p, rec, odo);
+      var open = (openId === p.id);
+      var detail = p.spec;
+      if (rec && rec.km != null) detail += ' · 최근 ' + num(rec.km) + 'km' + (rec.date ? ' (' + fmtDot(rec.date) + ')' : '');
+      else if (rec && rec.date) detail += ' · 최근 ' + fmtDot(rec.date);
+
+      var doneSub = p.months ? fmtDot(isoOf(today)) : (odo ? num(odo) + 'km' : '주행거리 먼저');
+      var note = p.months
+        ? '권장 12개월(6~12개월) · 6개월부터 곧 교체, 12개월이 지나면 교체 필요!로 표시해요.'
+        : '권장 ' + p.spec.replace('마다', '') + ' · 남은 거리가 주기의 20% 이하면 곧 교체로 표시해요.';
+
+      var body = '';
+      if (open) {
+        body = '<div class="pbody" id="pb-' + p.id + '">' +
+          '<button class="btn btn-key done-btn" type="button">' +
+            '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>' +
+            '<span>오늘 교체 완료</span>' +
+            '<span class="done-s">' + esc(doneSub) + ' · 오늘</span>' +
+          '</button>' +
+          '<div class="man">' +
+            '<label class="fld"><span class="fl">마지막 교체 주행거리</span>' +
+              '<span class="fi"><input data-field="km" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 31500" value="' + (rec && rec.km != null ? String(rec.km) : '') + '"><span class="fu">km</span></span>' +
+            '</label>' +
+            '<label class="fld"><span class="fl">교체 날짜</span>' +
+              '<span class="fi"><input data-field="date" type="date" value="' + (rec ? esc(rec.date) : '') + '"></span>' +
+            '</label>' +
+          '</div>' +
+          '<div class="man-acts">' +
+            '<button class="btn btn-fill apply-btn" type="button">저장</button>' +
+            (rec ? '<button class="btn btn-fill clear-btn" type="button">기록 지우기</button>' : '') +
+          '</div>' +
+          '<p class="pnote">' + esc(note) + '</p>' +
+          (rec ? '<div class="delbar" hidden><span>이 기록을 지울까요?</span><button class="mini cancel-del" type="button">취소</button><button class="mini danger confirm-del" type="button">지우기</button></div>' : '') +
+        '</div>';
+      }
+
+      return '<article class="part' + (open ? ' open' : '') + (justId === p.id ? ' just' : '') + '" data-id="' + p.id + '">' +
+        '<button class="prow" type="button" aria-expanded="' + (open ? 'true' : 'false') + '"' + (open ? ' aria-controls="pb-' + p.id + '"' : '') + '>' +
+          '<span class="p-main"><span class="p-name">' + esc(p.name) + '</span><span class="p-sub">' + esc(detail) + '</span></span>' +
+          '<span class="p-side"><span class="badge ' + s.st + '">' + BADGE[s.st] + '</span><span class="p-right">' + esc(rightText(p, s)) + '</span></span>' +
+          '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>' +
+        '</button>' + body +
+      '</article>';
+    }).join('');
+  }
+
+  function updateHero() {
+    var odo = odoVal();
+    var c = { need: 0, soon: 0, ok: 0, wait: 0, none: 0 };
+    PARTS.forEach(function (p) { c[partState(p, readPart(p), odo).st]++; });
+    var el = $('#heroSub');
+    if (!odo) {
+      el.textContent = (c.ok + c.soon + c.need + c.wait + c.none > 0 && c.none < PARTS.length)
+        ? '현재 주행거리를 입력하면 남은 거리를 계산해요'
+        : '계기판의 총 주행거리를 눌러 입력해 주세요';
+    } else if (c.need + c.soon + c.ok + c.wait === 0) {
+      el.textContent = '항목을 눌러 마지막 교체를 기록해 보세요';
+    } else {
+      var bits = [];
+      if (c.need) bits.push('교체 필요 ' + c.need);
+      if (c.soon) bits.push('곧 교체 ' + c.soon);
+      if (c.ok) bits.push('여유 ' + c.ok);
+      if (c.none) bits.push('미기록 ' + c.none);
+      el.textContent = bits.join(' · ');
+    }
+  }
+
+  function doToday(p) {
+    var odo = odoVal();
+    if (!p.months && !odo) {
+      toast('먼저 위쪽에 현재 주행거리를 입력해 주세요');
+      try { odoEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      setTimeout(function () { odoEl.focus(); }, 250);
+      return;
+    }
+    writePart(p, { km: odo ? odo : null, date: isoOf(today0()) });
+    openId = null;
+    justId = p.id;
+    renderParts();
+    updateHero();
+    toast(p.name + ' · 오늘 교체로 기록했어요');
+    setTimeout(function () {
+      justId = null;
+      var el = partsHost.querySelector('.part[data-id="' + p.id + '"]');
+      if (el) el.classList.remove('just');
+    }, 700);
+  }
+
+  function doApply(p, partEl) {
+    var kmInput = partEl.querySelector('[data-field="km"]');
+    var dateInput = partEl.querySelector('[data-field="date"]');
+    var kmRaw = digits(kmInput ? kmInput.value : '').slice(0, 7);
+    var date = dateInput ? dateInput.value : '';
+    if (date && !parseISO(date)) date = '';
+    if (!kmRaw && !date) { toast('주행거리나 날짜 중 하나는 넣어 주세요'); return; }
+    writePart(p, { km: kmRaw ? parseInt(kmRaw, 10) : null, date: date });
+    openId = null;
+    renderParts();
+    updateHero();
+    toast(p.name + ' 기록을 저장했어요');
+  }
+
+  partsHost.addEventListener('click', function (e) {
+    var prow = e.target.closest('.prow');
+    if (prow) {
+      var pid = prow.closest('.part').dataset.id;
+      openId = (openId === pid) ? null : pid;
+      renderParts();
+      return;
+    }
+    var partEl = e.target.closest('.part');
+    if (!partEl) return;
+    var id = partEl.dataset.id, p = PART_BY_ID[id];
+    if (!p) return;
+    if (e.target.closest('.done-btn')) { doToday(p); return; }
+    if (e.target.closest('.apply-btn')) { doApply(p, partEl); return; }
+    if (e.target.closest('.clear-btn')) { var bar = partEl.querySelector('.delbar'); if (bar) bar.hidden = false; return; }
+    if (e.target.closest('.cancel-del')) { var bar2 = partEl.querySelector('.delbar'); if (bar2) bar2.hidden = true; return; }
+    if (e.target.closest('.confirm-del')) {
+      del('car_' + p.id);
+      openId = null;
+      renderParts();
+      updateHero();
+      toast(p.name + ' 기록을 지웠어요');
+    }
+  });
+
+  partsHost.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.dataset && t.dataset.field === 'km') {
+      var d = digits(t.value).slice(0, 7);
+      if (t.value !== d) t.value = d;
+    }
+  });
+
+  /* ══════════════ TAB 2: 만기·정비 일정 ══════════════ */
+  var INS_CHK = [
+    { id: 'plan',    t: '만기일·보장 내용 확인' },
+    { id: 'compare', t: '보험사별 보험료 비교' },
+    { id: 'join',    t: '자동차보험 갱신 가입' },
+    { id: 'save',    t: '증권·가입내역 저장' }
+  ];
+  var INSP_CHK = [
+    { id: 'book',  t: '정기검사 예약 (사이버검사소)' },
+    { id: 'check', t: '검사 전 점검 (등화·타이어·와이퍼)' },
+    { id: 'go',    t: '정기검사 수검' },
+    { id: 'done',  t: '검사 결과·새 유효기간 확인' }
+  ];
+
+  function renderDue(kind) {
+    var isIns = (kind === 'ins');
+    var badgeEl = $(isIns ? '#insBadge' : '#inspBadge');
+    var ddayEl = $(isIns ? '#insDday' : '#inspDday');
+    var subEl = $(isIns ? '#insSub' : '#inspSub');
+    var dateEl = $(isIns ? '#insDate' : '#inspDate');
+    var chkEl = $(isIns ? '#insChk' : '#inspChk');
+
+    var v = get(isIns ? 'car_ins_date' : 'car_insp_date') || '';
+    if (!parseISO(v)) v = '';
+    if (dateEl.value !== v) dateEl.value = v;
+
+    var d = parseISO(v);
+    if (!d) {
+      badgeEl.className = 'badge none';
+      badgeEl.textContent = '날짜 입력';
+      ddayEl.className = 'dday none';
+      ddayEl.textContent = '미입력';
+      subEl.textContent = isIns
+        ? '만기일을 입력하면 남은 날을 세어 드려요. 만기 전에 보험사별 보험료를 비교해 보세요.'
+        : '만료일을 입력하면 남은 날을 세어 드려요. 만료일 전 90일부터 후 31일까지 검사받을 수 있어요.';
+    } else {
+      var days = daysBetween(today0(), d);
+      var st = days < 0 ? 'need' : (days <= 30 ? 'soon' : 'ok');
+      badgeEl.className = 'badge ' + st;
+      badgeEl.textContent = days < 0 ? (isIns ? '갱신 필요' : '검사 지남') : (st === 'soon' ? '곧 만기' : '여유');
+      ddayEl.className = 'dday ' + st;
+      ddayEl.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+      var line = fmtKor(v);
+      if (isIns) {
+        line += ' 만기 · ';
+        if (days < 0) line += '만기일이 ' + (-days) + '일 지났어요. 갱신 후 새 만기일을 입력해 주세요.';
+        else if (days === 0) line += '오늘이 만기일이에요. 갱신하세요.';
+        else if (days <= 30) line += '만기 ' + days + '일 전이에요. 갱신 견적을 받아 두세요.';
+        else line += '만기 전에 보험사별 보험료를 비교해 보세요.';
+      } else {
+        line += ' 만료 · ';
+        if (days < 0) line += '만료일이 ' + (-days) + '일 지났어요. 늦어도 만료 후 31일 안에 받아야 해요.';
+        else if (days === 0) line += '오늘이 만료일이에요. 오늘 안에 검사받으세요.';
+        else if (days <= 30) line += '만료일이 ' + days + '일 남았어요. 사이버검사소에서 예약해 보세요.';
+        else line += '만료일 전 90일부터 후 31일까지 검사받을 수 있어요.';
+      }
+      subEl.textContent = line;
+    }
+
+    var list = isIns ? INS_CHK : INSP_CHK;
+    if (!d) {
+      chkEl.innerHTML = '<p class="lock">만기일을 입력하면 ' + (isIns ? '갱신' : '검사') + ' 체크리스트가 열려요.</p>';
+    } else {
+      chkEl.innerHTML = list.map(function (it) {
+        var k = 'car_chk_' + kind + '_' + v + '_' + it.id;
+        var on = get(k) === '1';
+        return '<button class="chk" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-key="' + esc(k) + '">' +
+          '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+          '<span class="ct">' + esc(it.t) + '</span>' +
+        '</button>';
+      }).join('') + '<p class="tiny">만기일을 바꾸면 체크리스트가 새로 시작돼요.</p>';
+    }
+  }
+
+  $('#insDate').addEventListener('change', function () {
+    var v = this.value;
+    if (parseISO(v)) set('car_ins_date', v); else del('car_ins_date');
+    renderDue('ins');
+  });
+  $('#inspDate').addEventListener('change', function () {
+    var v = this.value;
+    if (parseISO(v)) set('car_insp_date', v); else del('car_insp_date');
+    renderDue('insp');
+  });
+
+  var TAX = [
+    { id: 'jan', name: '1월 연납',            mo: 0,  sd: 16, ed: 31, note: '연세액 약 4.6% 절감' },
+    { id: 'jun', name: '6월 1기분 (정기납)',  mo: 5,  sd: 16, ed: 30, note: '1~6월분' },
+    { id: 'dec', name: '12월 2기분 (정기납)', mo: 11, sd: 16, ed: 31, note: '7~12월분' }
+  ];
+
+  function renderTax() {
+    var t = today0(), y = t.getFullYear();
+    var rows = TAX.map(function (x) {
+      var s = new Date(y, x.mo, x.sd), e = new Date(y, x.mo, x.ed);
+      if (t > e) { s = new Date(y + 1, x.mo, x.sd); e = new Date(y + 1, x.mo, x.ed); }
+      return { x: x, s: s, e: e, inPeriod: (t >= s && t <= e), days: daysBetween(t, e) };
+    }).sort(function (a, b) { return a.days - b.days; });
+
+    $('#taxList').innerHTML = rows.map(function (r) {
+      var due = isoOf(r.e);
+      var k = 'car_chk_tax_' + due;
+      var on = get(k) === '1';
+      var tag = '', tagCls = '';
+      if (on) { tag = '납부 완료'; tagCls = 'ok'; }
+      else if (r.inPeriod) { tag = '납부 기간 중'; tagCls = 'soon'; }
+      var sub = (r.s.getMonth() + 1) + '.' + r.s.getDate() + ' ~ ' + (r.e.getMonth() + 1) + '.' + r.e.getDate() + ' · ' + r.x.note;
+      var dstr = r.days > 0 ? 'D-' + r.days : 'D-DAY';
+      return '<button class="taxrow" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-key="' + esc(k) + '">' +
+        '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+        '<span class="tx-main"><span class="tx-name">' + esc(r.x.name) + '</span><span class="tx-sub">' + esc(sub) + '</span></span>' +
+        '<span class="tx-side">' + (tag ? '<span class="ttag ' + tagCls + '">' + tag + '</span>' : '') + '<span class="tx-day">' + dstr + '</span></span>' +
+      '</button>';
+    }).join('') + '<p class="tiny">납부했으면 맨 앞 네모를 눌러 체크해 두세요. 3월·9월에도 나눠서 연납할 수 있어요.</p>';
+  }
+
+  $('#panel-due').addEventListener('click', function (e) {
+    var chk = e.target.closest('.chk');
+    if (chk) {
+      var k = chk.dataset.key;
+      if (!k) return;
+      var on = get(k) === '1';
+      if (on) del(k); else set(k, '1');
+      chk.setAttribute('aria-checked', on ? 'false' : 'true');
+      return;
+    }
+    var tax = e.target.closest('.taxrow');
+    if (tax) {
+      var tk = tax.dataset.key;
+      if (!tk) return;
+      var ton = get(tk) === '1';
+      if (ton) del(tk); else set(tk, '1');
+      renderTax();
+    }
+  });
+
+  /* ══════════════ TAB 3: 정비·주유 비용 메모 ══════════════ */
+  var CATS = ['주유', '정비', '세차', '주차', '보험'];
+  var CAT_IDX = { '주유': 0, '정비': 1, '세차': 2, '주차': 3, '보험': 4 };
+  var activeCat = '주유';
+  var confirmKey = null;
+
+  function catIdx(cat) { return Object.prototype.hasOwnProperty.call(CAT_IDX, cat) ? CAT_IDX[cat] : 5; }
+
+  var catBar = $('#cats');
+  catBar.addEventListener('click', function (e) {
+    var c = e.target.closest('.cat');
+    if (!c) return;
+    activeCat = c.dataset.cat;
+    $$('.cat', catBar).forEach(function (b) {
+      var on = b.dataset.cat === activeCat;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+
+  function readExps() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('car_exp_') !== 0) continue;
+        var o = null;
+        try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+        if (!o || typeof o !== 'object') continue;
+        if (!parseISO(o.date)) continue;
+        var amt = parseInt(digits(o.amount), 10);
+        if (!amt || amt <= 0) continue;
+        out.push({
+          key: k,
+          date: o.date,
+          cat: CATS.indexOf(o.cat) >= 0 ? o.cat : '기타',
+          amount: amt,
+          memo: typeof o.memo === 'string' ? o.memo : ''
+        });
+      }
+    } catch (e) {}
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.key < b.key ? 1 : -1;
+    });
+    return out;
+  }
+
+  function renderExps() {
+    var list = readExps();
+    var t = today0();
+    var ym = t.getFullYear() + '-' + pad2(t.getMonth() + 1);
+    var mSum = 0, tSum = 0, mCnt = 0;
+    list.forEach(function (r) {
+      tSum += r.amount;
+      if (r.date.slice(0, 7) === ym) { mSum += r.amount; mCnt++; }
+    });
+    $('#monthSum').innerHTML = num(mSum) + '<span>원</span>';
+    $('#totalSum').innerHTML = num(tSum) + '<span>원</span>';
+    $('#sumNote').textContent = t.getFullYear() + '년 ' + (t.getMonth() + 1) + '월 기록 ' + mCnt + '건 · 전체 ' + list.length + '건';
+
+    var host = $('#expList');
+    if (!list.length) {
+      host.innerHTML = '<p class="empty">아직 기록이 없어요. 위에서 첫 기록을 추가해 보세요.</p>';
+      return;
+    }
+    host.innerHTML = list.map(function (r) {
+      if (r.key === confirmKey) {
+        return '<div class="exp confirm" data-key="' + esc(r.key) + '">' +
+          '<span class="ctxt">이 기록을 지울까요?</span>' +
+          '<button class="mini cancel" type="button" data-act="cancel">취소</button>' +
+          '<button class="mini danger" type="button" data-act="confirm">지우기</button>' +
+        '</div>';
+      }
+      var d = parseISO(r.date);
+      var ds = (d.getFullYear() !== t.getFullYear() ? d.getFullYear() + '년 ' : '') +
+        (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+      return '<div class="exp" data-key="' + esc(r.key) + '">' +
+        '<div class="ex-main">' +
+          '<div class="ex-top"><span class="ex-cat c' + catIdx(r.cat) + '"><i class="dot"></i>' + esc(r.cat) + '</span>' +
+          '<span class="ex-amt">' + num(r.amount) + '원</span></div>' +
+          '<div class="ex-sub">' + esc(ds) + (r.memo ? ' · ' + esc(r.memo) : '') + '</div>' +
+        '</div>' +
+        '<button class="iconbtn" type="button" aria-label="기록 삭제" data-act="ask">' +
+          '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>' +
+        '</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  $('#expList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var row = btn.closest('.exp');
+    if (!row) return;
+    var key = row.dataset.key;
+    var act = btn.dataset.act;
+    if (act === 'ask') { confirmKey = key; renderExps(); return; }
+    if (act === 'cancel') { confirmKey = null; renderExps(); return; }
+    if (act === 'confirm') {
+      del(key);
+      confirmKey = null;
+      renderExps();
+      toast('기록을 지웠어요');
+    }
+  });
+
+  var amtEl = $('#expAmt'), memoEl = $('#expMemo'), edateEl = $('#expDate');
+
+  amtEl.addEventListener('focus', function () {
+    amtEl.value = digits(amtEl.value) || '';
+    setTimeout(function () { try { amtEl.select(); } catch (e) {} }, 0);
+  });
+  amtEl.addEventListener('input', function () {
+    var d = digits(amtEl.value).slice(0, 9);
+    if (amtEl.value !== d) amtEl.value = d;
+  });
+  amtEl.addEventListener('blur', function () {
+    var d = digits(amtEl.value);
+    amtEl.value = d ? num(d) : '';
+  });
+
+  function addExp() {
+    var amt = parseInt(digits(amtEl.value), 10) || 0;
+    if (amt <= 0) { toast('금액을 입력해 주세요'); amtEl.focus(); return; }
+    var date = edateEl.value;
+    if (!parseISO(date)) date = isoOf(today0());
+    var memo = memoEl.value.trim().slice(0, 60);
+    var id = 'car_exp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    set(id, JSON.stringify({ date: date, cat: activeCat, amount: amt, memo: memo }));
+    amtEl.value = '';
+    memoEl.value = '';
+    confirmKey = null;
+    renderExps();
+    toast(activeCat + ' ' + num(amt) + '원을 기록했어요');
+  }
+  $('#expAdd').addEventListener('click', addExp);
+  [amtEl, memoEl].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addExp(); }
+    });
+  });
+
+  /* ══════════════ TAB 4: 사고 대처 ══════════════ */
+  var AC_SUBS = {
+    steps: $('#acPanelSteps'),
+    photos: $('#acPanelPhotos'),
+    calls: $('#acPanelCalls')
+  };
+  function acShowSub(name, save) {
+    if (!AC_SUBS[name]) name = 'steps';
+    $$('.ac-subtab').forEach(function (b) {
+      var on = b.dataset.acsub === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Object.keys(AC_SUBS).forEach(function (k) { AC_SUBS[k].hidden = (k !== name); });
+    if (save) {
+      try { sessionStorage.setItem('ac_sub', name); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+  }
+  $('#acSubs').addEventListener('click', function (e) {
+    var b = e.target.closest('.ac-subtab');
+    if (!b) return;
+    acShowSub(b.dataset.acsub, true);
+  });
+  $('#panel-accident').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto]');
+    if (!g) return;
+    acShowSub(g.dataset.goto, true);
+    var target = g.dataset.gotoTarget || '';
+    if (target) {
+      setTimeout(function () {
+        var el = $(target);
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  });
+
+  /* ── 1~6단계 긴급 대처 ── */
+  var AC_STEP_NAMES = [
+    '비상등 켜고 안전 확보',
+    '다친 사람 확인 → 119 신고',
+    '현장 사진·동영상 촬영',
+    '경찰 신고 112',
+    '내 보험사 사고접수',
+    '상대 정보·블랙박스 백업'
+  ];
+  var AC_STEP_N = 6;
+  function acStepOn(n) { return get('ac_step_' + n) === '1'; }
+  function acPaintSteps() {
+    var done = 0;
+    for (var n = 1; n <= AC_STEP_N; n++) {
+      var on = acStepOn(n);
+      if (on) done++;
+      var chk = $('[data-step-chk="' + n + '"]');
+      if (chk) {
+        chk.setAttribute('aria-checked', on ? 'true' : 'false');
+        var card = chk.closest('.ac-step');
+        if (card) card.classList.toggle('done', on);
+      }
+    }
+    $('#acHeroCount').textContent = done + ' / ' + AC_STEP_N;
+    $('#acHeroBar').style.width = Math.round(done / AC_STEP_N * 100) + '%';
+    var hero = $('#acHero');
+    var next = 0;
+    for (var i = 1; i <= AC_STEP_N; i++) { if (!acStepOn(i)) { next = i; break; } }
+    if (done === AC_STEP_N) {
+      hero.classList.add('all');
+      $('#acHeroNext').textContent = '6단계 모두 완료!';
+      $('#acHeroSub').textContent = '이제 보험사 접수번호와 담당자 연락처를 메모해 두세요.';
+    } else {
+      hero.classList.remove('all');
+      $('#acHeroNext').textContent = next + '. ' + AC_STEP_NAMES[next - 1];
+      $('#acHeroSub').textContent = done === 0
+        ? '끝난 단계는 오른쪽 체크를 눌러 표시하세요.'
+        : done + '단계 완료 · 다음은 ' + next + '단계예요.';
+    }
+  }
+  $('#acSteps').addEventListener('click', function (e) {
+    var chk = e.target.closest('.ac-chk');
+    if (!chk) return;
+    var n = chk.dataset.stepChk;
+    if (acStepOn(n)) {
+      del('ac_step_' + n);
+      acPaintSteps();
+    } else {
+      set('ac_step_' + n, '1');
+      acPaintSteps();
+      var all = true;
+      for (var i = 1; i <= AC_STEP_N; i++) { if (!acStepOn(i)) { all = false; break; } }
+      toast(all ? '6단계 모두 완료했어요!' : n + '단계 완료');
+    }
+  });
+  var acResetConfirm = $('#acResetConfirm');
+  $('#acResetBtn').addEventListener('click', function () { acResetConfirm.hidden = false; $('#acResetBtn').style.display = 'none'; });
+  $('#acResetCancel').addEventListener('click', function () { acResetConfirm.hidden = true; $('#acResetBtn').style.display = ''; });
+  $('#acResetOk').addEventListener('click', function () {
+    for (var n = 1; n <= AC_STEP_N; n++) del('ac_step_' + n);
+    acResetConfirm.hidden = true;
+    $('#acResetBtn').style.display = '';
+    acPaintSteps();
+    toast('체크를 모두 지웠어요');
+  });
+
+  /* ── 필수 증거 사진 8장 ── */
+  var AC_PHOTO_N = 8;
+  function acPhotoOn(n) { return get('ac_photo_' + n) === '1'; }
+  function acPaintPhotos() {
+    var done = 0;
+    for (var n = 1; n <= AC_PHOTO_N; n++) {
+      var on = acPhotoOn(n);
+      if (on) done++;
+      var b = $('[data-photo="' + n + '"]');
+      if (b) b.setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    $('#acPhotoCount').textContent = done + ' / ' + AC_PHOTO_N;
+  }
+  $('#acPhotos').addEventListener('click', function (e) {
+    var b = e.target.closest('.ac-photo');
+    if (!b) return;
+    var n = b.dataset.photo;
+    if (acPhotoOn(n)) {
+      del('ac_photo_' + n);
+      acPaintPhotos();
+    } else {
+      set('ac_photo_' + n, '1');
+      acPaintPhotos();
+      var all = true;
+      for (var i = 1; i <= AC_PHOTO_N; i++) { if (!acPhotoOn(i)) { all = false; break; } }
+      if (all) toast('8장 모두 찍었어요!');
+    }
+  });
+
+  /* ── 사고 현장 메모 (개별 키 ac_note_*) ── */
+  var AC_NOTE_KEYS = [
+    'ac_note_when', 'ac_note_place', 'ac_note_plate', 'ac_note_other_name',
+    'ac_note_other_phone', 'ac_note_other_ins', 'ac_note_witness',
+    'ac_note_police', 'ac_note_claim'
+  ];
+  var acNoteInputs = $$('#panel-accident [data-note]');
+  acNoteInputs.forEach(function (inp) {
+    var key = inp.dataset.note;
+    var saved = get(key);
+    if (saved != null) inp.value = saved;
+    var save = function () {
+      var v = inp.value;
+      if (v && v.length) set(key, v);
+      else del(key);
+    };
+    inp.addEventListener('input', save);
+    inp.addEventListener('change', save);
+  });
+  $('#acMemoClearBtn').addEventListener('click', function () {
+    $('#acMemoConfirm').hidden = true;
+    $('#acMemoConfirmBar').hidden = false;
+  });
+  $('#acMemoCancel').addEventListener('click', function () {
+    $('#acMemoConfirmBar').hidden = true;
+    $('#acMemoConfirm').hidden = false;
+  });
+  $('#acMemoOk').addEventListener('click', function () {
+    AC_NOTE_KEYS.forEach(function (k) { del(k); });
+    acNoteInputs.forEach(function (inp) { inp.value = ''; });
+    $('#acMemoConfirmBar').hidden = true;
+    $('#acMemoConfirm').hidden = false;
+    toast('메모를 모두 지웠어요');
+  });
+
+
+  /* ══════════════ TAB 5: 세차·정비·보험 ══════════════ */
+  var WS_SUBS = {
+    wash: $('#wsPanelWash'),
+    repair: $('#wsPanelRepair'),
+    ins: $('#wsPanelIns')
+  };
+  function wsShowSub(name, save) {
+    if (!WS_SUBS[name]) name = 'wash';
+    $$('.ws-subtab').forEach(function (b) {
+      var on = b.dataset.wssub === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Object.keys(WS_SUBS).forEach(function (k) { WS_SUBS[k].hidden = (k !== name); });
+    if (save) {
+      try { sessionStorage.setItem('car_wash_sub', name); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+  }
+  $('#wsSubs').addEventListener('click', function (e) {
+    var b = e.target.closest('.ws-subtab');
+    if (!b) return;
+    wsShowSub(b.dataset.wssub, true);
+  });
+  $('#panel-wash').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-goto-tab]');
+    if (g) { showTab(g.dataset.gotoTab, true); return; }
+    var dk = e.target.closest('[data-dkey]');
+    if (dk) {
+      var dkey = 'car_ins_disc_' + dk.dataset.dkey;
+      if (get(dkey) === '1') del(dkey); else set(dkey, '1');
+      renderInsDisc();
+      return;
+    }
+    var chk = e.target.closest('#ins30Chk .chk[data-key]');
+    if (chk) {
+      var ckey = chk.dataset.key;
+      if (!ckey) return;
+      var con = get(ckey) === '1';
+      if (con) del(ckey); else set(ckey, '1');
+      chk.setAttribute('aria-checked', con ? 'false' : 'true');
+      $('#ins30Count').textContent = $$('#ins30Chk .chk[aria-checked="true"]').length + ' / ' + INS30_CHK.length;
+    }
+  });
+
+  /* ── 5-1: 세차 관리 ── */
+  var WASH_TYPES = ['출장세차', '손세차', '자동세차', '셀프세차'];
+  var WASH_CYCLES = [7, 14, 30];
+  var WASH_CHK_N = 7;
+  var washType = '출장세차';
+  var washDateEl = $('#washDate'), washCostEl = $('#washCost'), washMemoEl = $('#washMemo');
+
+  function readWash() {
+    var raw = get('car_wash_last');
+    if (!raw) return null;
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { return null; }
+    if (!o || typeof o !== 'object' || !parseISO(o.date)) return null;
+    return {
+      date: o.date,
+      type: WASH_TYPES.indexOf(o.type) >= 0 ? o.type : '출장세차',
+      cost: parseInt(digits(o.cost), 10) || 0,
+      memo: typeof o.memo === 'string' ? o.memo : ''
+    };
+  }
+  function washCycle() {
+    var c = parseInt(get('car_wash_cycle'), 10);
+    return WASH_CYCLES.indexOf(c) >= 0 ? c : 14;
+  }
+  function paintWashForm() {
+    var rec = readWash();
+    washDateEl.value = rec ? rec.date : isoOf(today0());
+    washCostEl.value = rec && rec.cost ? num(rec.cost) : '';
+    washMemoEl.value = rec ? (rec.memo || '') : '';
+    washType = rec ? rec.type : '출장세차';
+    $$('#washTypes .cat').forEach(function (b) {
+      var on = b.dataset.wtype === washType;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var cyc = washCycle();
+    $$('#washCycles .cat').forEach(function (b) {
+      var on = parseInt(b.dataset.wcycle, 10) === cyc;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#washDelOpen').hidden = !rec;
+    $('#washDelBar').hidden = true;
+  }
+  function renderWash() {
+    var rec = readWash();
+    var badgeEl = $('#washBadge'), ddayEl = $('#washDday'), subEl = $('#washSub');
+    if (!rec) {
+      badgeEl.className = 'badge none'; badgeEl.textContent = '기록 없음';
+      ddayEl.className = 'dday none'; ddayEl.textContent = '미입력';
+      subEl.textContent = '마지막 세차일과 종류·비용을 기록하면 다음 세차할 날을 계산해 드려요.';
+      return;
+    }
+    var cyc = washCycle();
+    var last = parseISO(rec.date);
+    var next = new Date(last.getFullYear(), last.getMonth(), last.getDate() + cyc);
+    var days = daysBetween(today0(), next);
+    var st = days < 0 ? 'need' : (days <= 3 ? 'soon' : 'ok');
+    badgeEl.className = 'badge ' + st;
+    badgeEl.textContent = days < 0 ? '세차 시기 지남' : (st === 'soon' ? '곧 세차' : '여유');
+    ddayEl.className = 'dday ' + st;
+    ddayEl.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+    var line = fmtKor(rec.date) + ' ' + rec.type + (rec.cost ? ' · ' + num(rec.cost) + '원' : '');
+    if (days < 0) line += ' · 권장 세차일이 ' + (-days) + '일 지났어요.';
+    else if (days === 0) line += ' · 오늘이 다음 세차일이에요.';
+    else line += ' · 다음 세차일 ' + fmtDot(isoOf(next)) + ' (' + (cyc === 30 ? '한 달' : (cyc / 7) + '주') + ' 주기)';
+    if (rec.memo) line += ' · ' + rec.memo;
+    subEl.textContent = line;
+  }
+  function paintWashChk() {
+    var done = 0;
+    $$('#washChk [data-wchk]').forEach(function (b) {
+      var on = get('car_wash_chk_' + b.dataset.wchk) === '1';
+      if (on) done++;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $('#washChkCount').textContent = done + ' / ' + WASH_CHK_N;
+  }
+  $('#washChk').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wchk]');
+    if (!b) return;
+    var k = 'car_wash_chk_' + b.dataset.wchk;
+    if (get(k) === '1') del(k); else set(k, '1');
+    paintWashChk();
+  });
+  washCostEl.addEventListener('focus', function () {
+    washCostEl.value = digits(washCostEl.value) || '';
+    setTimeout(function () { try { washCostEl.select(); } catch (e) {} }, 0);
+  });
+  washCostEl.addEventListener('input', function () {
+    var d = digits(washCostEl.value).slice(0, 8);
+    if (washCostEl.value !== d) washCostEl.value = d;
+  });
+  washCostEl.addEventListener('blur', function () {
+    var d = digits(washCostEl.value);
+    washCostEl.value = d ? num(d) : '';
+  });
+  function saveWash() {
+    var date = washDateEl.value;
+    if (!parseISO(date)) { toast('마지막 세차일을 넣어 주세요'); washDateEl.focus(); return; }
+    var cost = parseInt(digits(washCostEl.value), 10) || 0;
+    var memo = washMemoEl.value.trim().slice(0, 40);
+    set('car_wash_last', JSON.stringify({ date: date, type: washType, cost: cost, memo: memo }));
+    paintWashForm();
+    renderWash();
+    toast(washType + ' 기록을 저장했어요');
+  }
+  $('#washSave').addEventListener('click', saveWash);
+  washDateEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveWash(); });
+  washMemoEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveWash(); } });
+  $('#washTypes').addEventListener('click', function (e) {
+    var c = e.target.closest('.cat');
+    if (!c) return;
+    washType = c.dataset.wtype;
+    $$('#washTypes .cat').forEach(function (b) {
+      var on = b === c;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  $('#washCycles').addEventListener('click', function (e) {
+    var c = e.target.closest('.cat');
+    if (!c) return;
+    set('car_wash_cycle', c.dataset.wcycle);
+    $$('#washCycles .cat').forEach(function (b) {
+      var on = b === c;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderWash();
+  });
+  $('#washClear').addEventListener('click', function () { $('#washDelOpen').hidden = true; $('#washDelBar').hidden = false; });
+  $('#washDelCancel').addEventListener('click', function () { $('#washDelBar').hidden = true; $('#washDelOpen').hidden = false; });
+  $('#washDelOk').addEventListener('click', function () {
+    del('car_wash_last');
+    paintWashForm();
+    renderWash();
+    toast('세차 기록을 지웠어요');
+  });
+
+  /* ── 5-2: 정비·유지보수 기록 ── */
+  var rpDateEl = $('#rpDate'), rpAmtEl = $('#rpAmt'), rpItemEl = $('#rpItem'), rpShopEl = $('#rpShop'), rpMemoEl = $('#rpMemo');
+  var rpConfirmKey = null;
+
+  function readRepairs() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('car_repair_') !== 0) continue;
+        var o = null;
+        try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+        if (!o || typeof o !== 'object' || !parseISO(o.date)) continue;
+        var item = typeof o.item === 'string' ? o.item.trim() : '';
+        if (!item) continue;
+        out.push({
+          key: k,
+          date: o.date,
+          item: item.slice(0, 40),
+          shop: typeof o.shop === 'string' ? o.shop : '',
+          amount: parseInt(digits(o.amount), 10) || 0,
+          memo: typeof o.memo === 'string' ? o.memo : ''
+        });
+      }
+    } catch (e) {}
+    out.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.key < b.key ? 1 : -1;
+    });
+    return out;
+  }
+  function renderRepairs() {
+    var list = readRepairs();
+    var t = today0();
+    var sum = 0;
+    list.forEach(function (r) { sum += r.amount; });
+    $('#rpCount').innerHTML = list.length + '<span>건</span>';
+    $('#rpSum').innerHTML = num(sum) + '<span>원</span>';
+    $('#rpNote').textContent = list.length
+      ? '최근 정비부터 보여 드려요. 정비 내역은 이 기기에만 저장돼요.'
+      : '엔진오일·타이어·브레이크처럼 정비소에서 받은 정비를 기록해 두세요.';
+    var host = $('#rpList');
+    if (!list.length) {
+      host.innerHTML = '<p class="empty">아직 정비 기록이 없어요. 위에서 첫 기록을 추가해 보세요.</p>';
+      return;
+    }
+    host.innerHTML = list.map(function (r) {
+      if (r.key === rpConfirmKey) {
+        return '<div class="exp confirm" data-key="' + esc(r.key) + '">' +
+          '<span class="ctxt">이 정비 기록을 지울까요?</span>' +
+          '<button class="mini" type="button" data-ract="cancel">취소</button>' +
+          '<button class="mini danger" type="button" data-ract="confirm">지우기</button>' +
+        '</div>';
+      }
+      var d = parseISO(r.date);
+      var ds = (d.getFullYear() !== t.getFullYear() ? d.getFullYear() + '년 ' : '') +
+        (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+      return '<div class="exp" data-key="' + esc(r.key) + '">' +
+        '<div class="ex-main">' +
+          '<div class="ex-top"><span class="ex-cat c1"><i class="dot"></i>정비</span>' +
+          '<span class="ex-amt">' + (r.amount ? num(r.amount) + '원' : '금액 미입력') + '</span></div>' +
+          '<div class="ex-sub"><b class="rp-item">' + esc(r.item) + '</b> · ' + esc(ds) +
+            (r.shop ? ' · ' + esc(r.shop) : '') + (r.memo ? ' · ' + esc(r.memo) : '') + '</div>' +
+        '</div>' +
+        '<button class="iconbtn" type="button" aria-label="정비 기록 삭제" data-ract="ask">' +
+          '<svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>' +
+        '</button>' +
+      '</div>';
+    }).join('');
+  }
+  $('#rpList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-ract]');
+    if (!btn) return;
+    var row = btn.closest('.exp');
+    if (!row) return;
+    var key = row.dataset.key, act = btn.dataset.ract;
+    if (act === 'ask') { rpConfirmKey = key; renderRepairs(); return; }
+    if (act === 'cancel') { rpConfirmKey = null; renderRepairs(); return; }
+    if (act === 'confirm') { del(key); rpConfirmKey = null; renderRepairs(); toast('정비 기록을 지웠어요'); }
+  });
+  rpAmtEl.addEventListener('focus', function () {
+    rpAmtEl.value = digits(rpAmtEl.value) || '';
+    setTimeout(function () { try { rpAmtEl.select(); } catch (e) {} }, 0);
+  });
+  rpAmtEl.addEventListener('input', function () {
+    var d = digits(rpAmtEl.value).slice(0, 9);
+    if (rpAmtEl.value !== d) rpAmtEl.value = d;
+  });
+  rpAmtEl.addEventListener('blur', function () {
+    var d = digits(rpAmtEl.value);
+    rpAmtEl.value = d ? num(d) : '';
+  });
+  function addRepair() {
+    var item = rpItemEl.value.trim().slice(0, 40);
+    if (!item) { toast('정비 항목을 입력해 주세요'); rpItemEl.focus(); return; }
+    var date = rpDateEl.value;
+    if (!parseISO(date)) date = isoOf(today0());
+    var amount = parseInt(digits(rpAmtEl.value), 10) || 0;
+    var shop = rpShopEl.value.trim().slice(0, 30);
+    var memo = rpMemoEl.value.trim().slice(0, 60);
+    var id = 'car_repair_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    set(id, JSON.stringify({ date: date, item: item, shop: shop, amount: amount, memo: memo }));
+    rpItemEl.value = ''; rpAmtEl.value = ''; rpShopEl.value = ''; rpMemoEl.value = '';
+    rpConfirmKey = null;
+    renderRepairs();
+    toast('정비 기록을 추가했어요');
+  }
+  $('#rpAdd').addEventListener('click', addRepair);
+  [rpItemEl, rpShopEl, rpMemoEl, rpAmtEl].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addRepair(); }
+    });
+  });
+
+  /* ── 5-3: 자동차보험 만기 D-30 비교 ── */
+  var INS30_CHK = [
+    { id: 'compare',  t: '보험다모아에서 보험사별 보험료 비교하기' },
+    { id: 'history',  t: '내 보험 가입이력·할인·할증 요인 확인하기' },
+    { id: 'coverage', t: '보장 범위 확인 (대인·대물·자차·자기신체사고·무보험차상해)' },
+    { id: 'discount', t: '할인 특약 빠짐없이 챙기기 (아래 체크리스트)' },
+    { id: 'quotes',   t: '2~3곳 갱신 견적 비교하기' },
+    { id: 'done',     t: '갱신 가입 완료 · 새 증권·만기일 저장' }
+  ];
+  var INS_DISC = [
+    { id: 'mileage',  t: '마일리지(주행거리) 할인', d: '연 주행거리가 짧으면 할인. 보험사마다 기준 거리가 달라요(예: 1만 5천km 이하).' },
+    { id: 'blackbox', t: '블랙박스 할인', d: '블랙박스를 장착한 차량. 차종·연식에 따라 할인율이 달라요.' },
+    { id: 'noclaim',  t: '무사고 할인', d: '최근 3년 이상 무사고 등 무사고 기간에 따라 할인해요.' },
+    { id: 'child',    t: '자녀 할인', d: '태아·자녀가 있으면 할인. 자녀 나이·인원에 따라 달라요.' },
+    { id: 'tmap',     t: '티맵·안전운전 할인', d: '티맵·내비·커넥티드 안전운전 점수와 주행거리 조건을 채우면 할인해요.' },
+    { id: 'adas',     t: '첨단안전장치 할인', d: '차선이탈·전방충돌 경고장치, HUD, 어라운드뷰 등 장착 시 할인해요.' }
+  ];
+  function renderInsDisc() {
+    var done = 0;
+    $('#insDiscChk').innerHTML = INS_DISC.map(function (it) {
+      var on = get('car_ins_disc_' + it.id) === '1';
+      if (on) done++;
+      return '<button class="chk" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-dkey="' + it.id + '">' +
+        '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+        '<span class="ct"><span class="ct-t">' + esc(it.t) + '</span><span class="ct-d">' + esc(it.d) + '</span></span>' +
+      '</button>';
+    }).join('');
+    $('#insDiscCount').textContent = done + ' / ' + INS_DISC.length;
+  }
+  function renderIns30() {
+    var v = get('car_ins_date') || '';
+    if (!parseISO(v)) v = '';
+    var badgeEl = $('#ins30Badge'), ddayEl = $('#ins30Dday'), subEl = $('#ins30Sub'), goDue = $('#ins30GoDue');
+    var chkEl = $('#ins30Chk');
+    goDue.hidden = !!v;
+    if (!v) {
+      badgeEl.className = 'badge none'; badgeEl.textContent = '날짜 입력';
+      ddayEl.className = 'dday none'; ddayEl.textContent = '미입력';
+      subEl.textContent = '‘만기’ 탭에서 자동차보험 만기일을 입력하면, 만기 30일 전부터 비교 시작 시기를 알려 드려요.';
+      chkEl.innerHTML = '<p class="lock">만기일을 입력하면 D-30 비교 체크리스트가 열려요.</p>';
+      $('#ins30Count').textContent = '0 / ' + INS30_CHK.length;
+      return;
+    }
+    var days = daysBetween(today0(), parseISO(v));
+    var st = days < 0 ? 'need' : (days <= 30 ? 'soon' : 'ok');
+    badgeEl.className = 'badge ' + st;
+    badgeEl.textContent = days < 0 ? '만기 지남' : (st === 'soon' ? '비교 시기' : '여유');
+    ddayEl.className = 'dday ' + st;
+    ddayEl.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+    var line = fmtKor(v) + ' 만기 · ';
+    if (days < 0) line += '만기일이 ' + (-days) + '일 지났어요. 지금 바로 비교·갱신하세요.';
+    else if (days === 0) line += '오늘이 만기일이에요. 아직 갱신 전이라면 바로 가입하세요.';
+    else if (days <= 30) line += '만기 ' + days + '일 전, 지금이 보험료를 비교할 시기예요.';
+    else line += '만기까지 ' + days + '일 남았어요. D-30 비교는 ' + (days - 30) + '일 뒤부터 시작해요.';
+    subEl.textContent = line;
+    var done = 0;
+    chkEl.innerHTML = INS30_CHK.map(function (it) {
+      var k = 'car_ins30_' + v + '_' + it.id;
+      var on = get(k) === '1';
+      if (on) done++;
+      return '<button class="chk" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-key="' + esc(k) + '">' +
+        '<span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>' +
+        '<span class="ct">' + esc(it.t) + '</span>' +
+      '</button>';
+    }).join('') + '<p class="tiny">만기일을 바꾸면 체크리스트가 새로 시작돼요.</p>';
+    $('#ins30Count').textContent = done + ' / ' + INS30_CHK.length;
+  }
+
+  /* ── init ── */
+  paintOdo();
+  renderParts();
+  updateHero();
+  renderDue('ins');
+  renderDue('insp');
+  renderTax();
+  edateEl.value = isoOf(today0());
+  renderExps();
+  acPaintSteps();
+  acPaintPhotos();
+  rpDateEl.value = isoOf(today0());
+  paintWashForm();
+  renderWash();
+  paintWashChk();
+  renderRepairs();
+  renderInsDisc();
+  renderIns30();
+
+  try {
+    var st = sessionStorage.getItem('car_tab');
+    if (st && panels[st]) showTab(st, false);
+    var acs = sessionStorage.getItem('ac_sub');
+    if (acs && AC_SUBS[acs]) acShowSub(acs, false);
+    var wss = sessionStorage.getItem('car_wash_sub');
+    if (wss && WS_SUBS[wss]) wsShowSub(wss, false);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
